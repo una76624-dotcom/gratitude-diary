@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>歪歪扭扭感恩小日記</title>
 
-  <!-- 手機加入主畫面（PWA）與專屬醜萌封面圖示設定 -->
+  <!-- 手機加入主畫面（PWA）與專屬阿歪封面圖示 -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -14,24 +14,24 @@
   <meta name="apple-mobile-web-app-title" content="感恩小日記" />
   <meta name="theme-color" content="#FFFDF6" />
 
-  <!-- 載入圓潤大氣的繁體中文字體 -->
+  <!-- 圓潤大氣繁體中文字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================
-       大氣極簡 × 醜萌繪本風 視覺變數
+       大氣爽快 × 單一醜萌主角「阿歪」視覺系統
        ========================================= */
     :root {
       --bg-paper: #FFFDF6;         /* 溫暖奶油紙張 */
-      --bg-soft: #F7F2E7;          /* 柔和暖米底塊 */
-      --ink: #2F2621;              /* 深焙咖啡黑（清晰大氣） */
-      --ink-soft: #85756B;         /* 溫柔次要字色 */
-      --line: #E8DEC9;             /* 極簡溫和框線 */
-      --yellow: #FFE878;           /* 溫暖鵝黃 */
-      --pink: #FFD6E0;             /* 柔霧粉 */
-      --mint: #D5F3DF;             /* 溫柔抹茶綠 */
+      --bg-soft: #F7F1E3;          /* 暖米色底塊 */
+      --ink: #2C231E;              /* 大氣深咖啡黑 */
+      --ink-soft: #7E6E63;         /* 溫柔次要字色 */
+      --line: #E6DAC4;             /* 乾淨柔和邊框 */
+      --yellow: #FFE875;           /* 爽快鵝黃 */
+      --pink: #FFD4DF;             /* 軟粉 */
+      --mint: #C9F2D7;             /* 達成任務抹茶綠 */
       --card-bg: #FFFFFF;          /* 純白大氣卡片 */
     }
 
@@ -56,49 +56,48 @@
     }
 
     /* =========================================
-       📕 極簡大氣手帳封面頁
+       📕 封面頁：單一超大動態「阿歪」當絕對主角
        ========================================= */
     .cover-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px;
+      padding: 24px 18px;
     }
 
     .cover-book {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--card-bg);
-      border: 2.5px solid var(--ink);
-      border-radius: 32px;
-      box-shadow: 0 14px 40px rgba(47, 38, 33, 0.08);
+      border: 3px solid var(--ink);
+      border-radius: 36px;
+      box-shadow: 0 18px 46px rgba(44, 35, 30, 0.09);
       padding: 40px 28px 34px;
       text-align: center;
-      position: relative;
     }
 
     .cover-title {
       margin: 0;
-      font-size: 2rem;
+      font-size: 2.25rem;
       font-weight: 900;
       letter-spacing: 1.5px;
-      line-height: 1.25;
+      line-height: 1.22;
     }
 
     .cover-tagline {
-      margin: 10px 0 26px;
-      font-size: 1rem;
+      margin: 10px 0 22px;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--ink-soft);
     }
 
-    /* 封面動態醜萌主圖舞台（大留白、點擊會吐醜萌廢話＋撒花） */
+    /* 超大單一主角舞台 */
     .cover-stage {
       background: var(--bg-paper);
-      border: 2px dashed var(--line);
-      border-radius: 26px;
-      padding: 18px 12px 10px;
+      border: 2.5px dashed var(--line);
+      border-radius: 30px;
+      padding: 16px 10px 6px;
       margin-bottom: 18px;
       cursor: pointer;
       transition: transform 0.16s ease;
@@ -111,10 +110,10 @@
     .cover-bubble {
       display: inline-block;
       background: var(--yellow);
-      border: 2px solid var(--ink);
+      border: 2.5px solid var(--ink);
       border-radius: 999px;
-      padding: 5px 16px;
-      font-size: 0.9rem;
+      padding: 7px 18px;
+      font-size: 0.96rem;
       font-weight: 900;
       margin-bottom: 24px;
     }
@@ -122,15 +121,15 @@
     .primary-cta {
       width: 100%;
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: 1.22rem;
       font-weight: 900;
-      padding: 16px 20px;
+      padding: 18px 22px;
       background: var(--ink);
       color: #FFFDF6;
       border: none;
       border-radius: 999px;
       cursor: pointer;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
@@ -144,114 +143,86 @@
     }
 
     /* =========================================
-       ✨ 真正醜萌角色的靈魂動態動畫
+       ✨ 單一主角「阿歪」靈魂動態動畫
        ========================================= */
-    /* 阿歪主角：軟爛上下呼吸＋雙下巴微彈 */
     .anim-ug-main {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: ugSquish 2.4s ease-in-out infinite;
+      animation: ugSquish 2.3s ease-in-out infinite;
     }
 
-    /* 麵條左手、右手一高一低亂揮 */
     .anim-noodle-l {
       transform-box: fill-box;
       transform-origin: right center;
-      animation: noodleWaveL 1.8s ease-in-out infinite;
+      animation: noodleWaveL 1.7s ease-in-out infinite;
     }
 
     .anim-noodle-r {
       transform-box: fill-box;
       transform-origin: left center;
-      animation: noodleWaveR 1.8s ease-in-out infinite 0.3s;
+      animation: noodleWaveR 1.7s ease-in-out infinite 0.25s;
     }
 
-    /* 頭頂三根呆毛風中凌亂晃動 */
     .anim-hair {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: hairWiggle 2s ease-in-out infinite;
+      animation: hairWiggle 1.9s ease-in-out infinite;
     }
 
-    /* 眼珠微抖／飄移（靈魂呆滯感） */
     .anim-eye-drift {
-      animation: eyeDrift 3.8s ease-in-out infinite;
-    }
-
-    /* 旁邊小醜豆與鼻涕水母：慢節奏漂浮 */
-    .anim-side-l {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: sideBob 3.1s ease-in-out infinite;
-    }
-
-    .anim-side-r {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: sideBob 2.7s ease-in-out infinite 0.7s;
-    }
-
-    /* 鼻涕泡泡放大縮小 */
-    .anim-snot {
-      transform-box: fill-box;
-      transform-origin: top left;
-      animation: snotBreath 2.6s ease-in-out infinite;
+      animation: eyeDrift 3.6s ease-in-out infinite;
     }
 
     @keyframes ugSquish {
       0%, 100% { transform: scale(1, 1) translateY(0); }
-      45% { transform: scale(1.05, 0.94) translateY(2px); }
-      75% { transform: scale(0.97, 1.04) translateY(-5px); }
+      45% { transform: scale(1.05, 0.94) translateY(3px); }
+      75% { transform: scale(0.97, 1.04) translateY(-6px); }
     }
 
     @keyframes noodleWaveL {
-      0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(16deg); }
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(18deg); }
     }
 
     @keyframes noodleWaveR {
-      0%, 100% { transform: rotate(10deg); }
-      50% { transform: rotate(-18deg); }
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-20deg); }
     }
 
     @keyframes hairWiggle {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(9deg); }
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(10deg); }
     }
 
     @keyframes eyeDrift {
       0%, 70%, 100% { transform: translate(0, 0); }
-      80% { transform: translate(2px, -1px); }
-      90% { transform: translate(-1.5px, 1px); }
-    }
-
-    @keyframes sideBob {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
-    }
-
-    @keyframes snotBreath {
-      0%, 100% { transform: scale(0.85); opacity: 0.75; }
-      50% { transform: scale(1.22); opacity: 1; }
+      80% { transform: translate(3px, -1.5px); }
+      90% { transform: translate(-2px, 1.5px); }
     }
 
     @keyframes jellyPop {
       0% { transform: scale(1); }
-      35% { transform: scale(1.22, 0.85); }
-      65% { transform: scale(0.92, 1.12); }
-      100% { transform: scale(1.08); }
+      35% { transform: scale(1.16, 0.88); }
+      65% { transform: scale(0.94, 1.09); }
+      100% { transform: scale(1.04); }
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
     }
 
     /* =========================================
-       📝 內頁主容器：寬敞大留白、零壓迫感
+       📝 內頁主容器：寬敞大字、爽快俐落
        ========================================= */
     .app-shell {
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 24px 20px 80px;
+      padding: 24px 20px 88px;
     }
 
-    /* 極簡頂部導覽列（只留日期＋2 個輕巧圓鈕） */
+    /* 頂部超乾淨列 */
     .top-bar {
       display: flex;
       align-items: center;
@@ -262,16 +233,17 @@
 
     .date-heading {
       margin: 0;
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 900;
       letter-spacing: 0.5px;
+      line-height: 1.2;
     }
 
     .date-sub {
-      font-size: 0.9rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--ink-soft);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .icon-actions {
@@ -282,19 +254,19 @@
 
     .icon-pill {
       font-family: inherit;
-      height: 42px;
-      padding: 0 14px;
+      height: 46px;
+      padding: 0 16px;
       background: var(--card-bg);
       color: var(--ink);
       border: 2px solid var(--line);
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .icon-pill:hover, .icon-pill.active {
@@ -303,188 +275,49 @@
     }
 
     /* =========================================
-       輕巧橫向醜萌心情貼紙列（無厚重按鈕框）
+       🔥 超爽快「今日任務」超大看板（第一眼主角！）
        ========================================= */
-    .mood-strip-wrap {
-      margin-bottom: 24px;
-    }
-
-    .mood-strip {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-    }
-
-    .mood-sticker-btn {
-      background: transparent;
-      border: 2px solid transparent;
-      border-radius: 18px;
-      padding: 6px 2px 4px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-
-    .mood-sticker-btn svg {
-      width: 48px;
-      height: 48px;
-      opacity: 0.72;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-
-    .mood-sticker-btn span {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-
-    .mood-sticker-btn:hover svg {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-
-    .mood-sticker-btn.selected {
+    .mission-hero {
       background: var(--yellow);
-      border-color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 32px;
+      padding: 28px 24px 26px;
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(44, 35, 30, 0.08);
+      transition: background-color 0.25s ease;
     }
 
-    .mood-sticker-btn.selected svg {
-      opacity: 1;
-      animation: jellyPop 0.45s ease forwards;
-    }
-
-    .mood-sticker-btn.selected span {
-      color: var(--ink);
-      font-weight: 900;
-    }
-
-    .mood-whisper {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      min-height: 24px;
-    }
-
-    /* =========================================
-       大氣核心卡片（只聚焦 2 件主角大事）
-       ========================================= */
-    .main-card {
-      background: var(--card-bg);
-      border: 2px solid var(--line);
-      border-radius: 28px;
-      padding: 26px 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 26px rgba(47, 38, 33, 0.04);
-    }
-
-    .card-top-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-
-    .card-heading {
-      margin: 0;
-      font-size: 1.24rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-
-    .subtle-meta {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-
-    /* 主角一：今天感謝的 3 件小事 */
-    .gratitude-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .g-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .g-num {
-      width: 32px;
-      height: 32px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--bg-soft);
-      color: var(--ink-soft);
-      font-weight: 900;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .g-item.filled .g-num {
-      background: var(--yellow);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-    }
-
-    .g-textarea {
-      flex: 1;
-      font-family: inherit;
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.6;
-      color: var(--ink);
-      background: var(--bg-paper);
-      border: 2px solid transparent;
-      border-radius: 18px;
-      padding: 12px 16px;
-      resize: none;
-      min-height: 58px;
-      outline: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .g-textarea:focus {
-      background: #FFFFFF;
-      border-color: var(--ink);
-    }
-
-    .g-textarea::placeholder {
-      color: #B9AA9E;
-      font-weight: 500;
-    }
-
-    /* 主角二：今日 365 天不重複小任務（點擊整張即可打勾完成） */
-    .mission-card {
-      background: #F6FBF7;
-      border-color: #D7EBD9;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .mission-card.done {
+    .mission-hero.done {
       background: var(--mint);
-      border-color: var(--ink);
+    }
+
+    .mission-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .mission-kicker {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: #FFFDF6;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 14px;
     }
 
     .text-link-btn {
       background: none;
       border: none;
       font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--ink-soft);
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      opacity: 0.72;
       cursor: pointer;
       padding: 4px 6px;
       text-decoration: underline;
@@ -492,65 +325,267 @@
     }
 
     .text-link-btn:hover {
-      color: var(--ink);
+      opacity: 1;
     }
 
-    .mission-body {
-      font-size: 1.18rem;
+    .mission-hero-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    /* 超爽快大號任務文字 */
+    .mission-big-text {
+      flex: 1;
+      font-size: 1.48rem;
       font-weight: 900;
-      line-height: 1.65;
-      margin: 6px 0 20px;
+      line-height: 1.5;
       color: var(--ink);
+      letter-spacing: 0.3px;
     }
 
-    .mission-toggle {
+    .mission-hero-mascot {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    /* 爽快大按鈕 */
+    .mission-big-btn {
       width: 100%;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      padding: 13px 16px;
-      border-radius: 16px;
-      border: 2px solid var(--ink);
-      background: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 20px;
+      border: 3px solid var(--ink);
+      background: #FFFDF6;
       color: var(--ink);
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      letter-spacing: 0.8px;
+      transition: transform 0.12s ease, background-color 0.2s ease;
     }
 
-    .mission-card.done .mission-toggle {
+    .mission-hero.done .mission-big-btn {
       background: var(--ink);
       color: #FFFDF6;
     }
 
-    .mission-toggle:active {
-      transform: scale(0.98);
+    .mission-big-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 完成後蓋上去的爽快大印章 */
+    .done-stamp {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      border: 3.5px solid #1E7A46;
+      color: #1E7A46;
+      background: rgba(255, 253, 246, 0.92);
+      border-radius: 14px;
+      padding: 4px 14px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transform: rotate(-10deg);
+      display: none;
+      pointer-events: none;
+    }
+
+    .mission-hero.done .done-stamp {
+      display: block;
+      animation: stampSlam 0.32s cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+    }
+
+    /* =========================================
+       💛 今天感謝的 3 件小事（附帶每日引導選題！）
+       ========================================= */
+    .main-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--line);
+      border-radius: 30px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 26px rgba(44, 35, 30, 0.04);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .card-heading {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .gratitude-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .g-block {
+      background: var(--bg-paper);
+      border: 2px solid transparent;
+      border-radius: 22px;
+      padding: 16px 18px 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .g-block:focus-within {
+      background: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .g-block.filled {
+      background: #FFFBF0;
+      border-color: #EBD894;
+    }
+
+    /* 每一題的清楚引導選題列 */
+    .g-prompt-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .g-num {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .g-prompt-label {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .g-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      resize: none;
+      min-height: 52px;
+      outline: none;
+    }
+
+    .g-textarea::placeholder {
+      color: #B4A497;
+      font-weight: 500;
+    }
+
+    /* =========================================
+       🎭 阿歪今日表情（單一主角 6 種大臉 3×2，夠大夠清楚！）
+       ========================================= */
+    .mood-grid-big {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mood-face-btn {
+      font-family: inherit;
+      background: var(--bg-paper);
+      border: 2px solid transparent;
+      border-radius: 22px;
+      padding: 12px 6px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .mood-face-btn svg {
+      width: 78px;
+      height: 78px;
+      display: block;
+    }
+
+    .mood-face-btn span {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink-soft);
+    }
+
+    .mood-face-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .mood-face-btn.selected {
+      background: var(--yellow);
+      border-color: var(--ink);
+    }
+
+    .mood-face-btn.selected svg {
+      animation: jellyPop 0.45s ease forwards;
+    }
+
+    .mood-face-btn.selected span {
+      color: var(--ink);
+    }
+
+    .mood-whisper {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      min-height: 24px;
     }
 
     /* 底部單一溫暖完成按鈕 */
     .save-footer {
-      margin-top: 8px;
+      margin-top: 6px;
       text-align: center;
     }
 
     .auto-save-note {
       margin-top: 10px;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink-soft);
     }
 
     /* =========================================
-       📅 整月貼紙月曆與回憶檢視
+       📅 整月阿歪表情月曆與回憶
        ========================================= */
     .cal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .cal-title {
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 900;
     }
 
@@ -559,9 +594,9 @@
       background: var(--bg-soft);
       color: var(--ink);
       border: none;
-      border-radius: 12px;
-      padding: 7px 14px;
-      font-size: 0.9rem;
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -570,7 +605,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink-soft);
       margin-bottom: 8px;
@@ -584,10 +619,10 @@
 
     .cal-cell {
       font-family: inherit;
-      min-height: 60px;
+      min-height: 66px;
       background: var(--bg-paper);
       border: 1.5px solid transparent;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 4px 2px;
       display: flex;
       flex-direction: column;
@@ -597,57 +632,39 @@
       position: relative;
     }
 
-    .cal-cell.empty {
-      background: transparent;
-      cursor: default;
-    }
-
-    .cal-cell.future {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .cal-cell.has-entry {
-      background: #FFF9DC;
-      border-color: #EBD88E;
-    }
-
-    .cal-cell.is-today {
-      background: var(--pink);
-      border: 2px solid var(--ink);
-    }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.future { opacity: 0.35; cursor: not-allowed; }
+    .cal-cell.has-entry { background: #FFF8D4; border-color: #EBD88E; }
+    .cal-cell.is-today { background: var(--pink); border: 2px solid var(--ink); }
 
     .cal-day-num {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 900;
       color: var(--ink);
     }
 
     .cal-slot {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       margin-top: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .cal-slot svg {
-      width: 30px;
-      height: 30px;
-    }
+    .cal-slot svg { width: 34px; height: 34px; }
 
     .cal-star {
       position: absolute;
       top: 2px;
       right: 3px;
-      font-size: 0.65rem;
+      font-size: 0.68rem;
     }
 
     .cal-hint {
       margin-top: 14px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink-soft);
     }
@@ -655,16 +672,13 @@
     .history-entry {
       background: var(--card-bg);
       border: 2px solid var(--line);
-      border-radius: 22px;
-      padding: 18px 20px;
+      border-radius: 24px;
+      padding: 20px 22px;
       margin-bottom: 14px;
       cursor: pointer;
-      transition: border-color 0.15s ease;
     }
 
-    .history-entry:hover {
-      border-color: var(--ink);
-    }
+    .history-entry:hover { border-color: var(--ink); }
 
     .history-head {
       display: flex;
@@ -677,34 +691,31 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.02rem;
+      font-size: 1.08rem;
       font-weight: 900;
     }
 
-    .history-mini-svg {
-      width: 38px;
-      height: 38px;
-    }
+    .history-mini-svg { width: 44px; height: 44px; }
 
     .history-ul {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       padding: 0;
       list-style: none;
     }
 
     .history-ul li {
-      padding: 3px 0;
-      font-size: 0.98rem;
+      padding: 4px 0;
+      font-size: 1.02rem;
       font-weight: 700;
     }
 
     .history-mission-line {
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--ink-soft);
       background: var(--bg-soft);
-      border-radius: 12px;
-      padding: 8px 12px;
+      border-radius: 14px;
+      padding: 10px 14px;
     }
 
     .history-mission-line.done {
@@ -717,15 +728,16 @@
       text-align: center;
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
     .empty-msg {
       text-align: center;
-      padding: 32px 16px;
+      padding: 36px 16px;
       color: var(--ink-soft);
       font-weight: 700;
+      font-size: 1rem;
     }
 
     /* =========================================
@@ -734,7 +746,7 @@
     .toast-modal {
       position: fixed;
       inset: 0;
-      background: rgba(47, 38, 33, 0.42);
+      background: rgba(44, 35, 30, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -742,38 +754,26 @@
       padding: 20px;
     }
 
-    .toast-modal.show {
-      display: flex;
-    }
+    .toast-modal.show { display: flex; }
 
     .toast-box {
       background: var(--bg-paper);
-      border: 2.5px solid var(--ink);
-      border-radius: 28px;
-      max-width: 340px;
+      border: 3px solid var(--ink);
+      border-radius: 30px;
+      max-width: 350px;
       width: 100%;
       padding: 28px 24px;
       text-align: center;
     }
 
-    .toast-box h2 {
-      margin: 12px 0 6px;
-      font-size: 1.32rem;
-      font-weight: 900;
-    }
-
-    .toast-box p {
-      margin: 0 0 20px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
+    .toast-box h2 { margin: 12px 0 6px; font-size: 1.4rem; font-weight: 900; }
+    .toast-box p { margin: 0 0 20px; font-size: 1rem; font-weight: 700; color: var(--ink-soft); }
 
     .confetti-piece {
       position: fixed;
       top: -20px;
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       border-radius: 3px;
       z-index: 1000;
       pointer-events: none;
@@ -785,101 +785,67 @@
       100% { transform: translateY(100vh) rotate(520deg); opacity: 0; }
     }
 
-    @media (max-width: 420px) {
-      .mood-sticker-btn svg { width: 42px; height: 42px; }
-      .main-card { padding: 22px 18px; }
+    @media (max-width: 440px) {
+      .mission-big-text { font-size: 1.32rem; }
+      .mission-hero-mascot { width: 78px; height: 78px; }
+      .mood-face-btn svg { width: 68px; height: 68px; }
     }
   </style>
 </head>
 <body>
 
   <!-- =========================================================
-       📕 極簡大氣封面頁（真正醜醜可愛動態主角：阿歪家族）
+       📕 極簡大氣封面頁（單一超大動態醜萌主角：阿歪）
        ========================================================= -->
   <section class="cover-screen" id="coverScreen">
     <div class="cover-book">
       <h1 class="cover-title">歪歪扭扭<br>感恩小日記</h1>
-      <p class="cover-tagline">每天感謝 3 件小事 × 1 個生活小樂趣</p>
+      <p class="cover-tagline">每天 1 個爽快小任務 × 感謝 3 件小事</p>
 
-      <!-- 動態醜萌主圖（大小眼＋大鼻孔＋小暴牙＋雙下巴＋麵條手） -->
+      <!-- 單一超大動態「阿歪」主舞台（點擊撒花＋換語錄） -->
       <div class="cover-stage" id="coverStage" title="戳戳阿歪！">
-        <svg viewBox="0 0 320 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg">
-          <!-- 地面小陰影 -->
-          <ellipse cx="160" cy="158" rx="118" ry="9" fill="#EFE7D6"/>
+        <svg viewBox="0 0 240 220" width="230" height="215" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+          <!-- 地面陰影 -->
+          <ellipse cx="120" cy="204" rx="76" ry="10" fill="#EFE7D6"/>
 
-          <!-- 左邊配角：眼神死鼻涕小醜豆 -->
-          <g transform="translate(24, 62)">
-            <g class="anim-side-l">
-              <!-- 頭頂歪草 -->
-              <path d="M32 16 Q26 2 18 6 M32 16 Q40 2 46 8" fill="none" stroke="#5A9A68" stroke-width="3" stroke-linecap="round"/>
-              <!-- 畸形歪豆身體＋細細麵條小腳 -->
-              <path d="M14 48 C10 22, 26 14, 38 18 C54 22, 56 44, 52 66 C48 82, 16 80, 14 48 Z" fill="#DDF0C8" stroke="#2F2621" stroke-width="3"/>
-              <path d="M24 78 L22 92 M40 78 L43 91" stroke="#2F2621" stroke-width="3" stroke-linecap="round"/>
-              <!-- 眼神死半閉眼 -->
-              <line x1="20" y1="39" x2="31" y2="41" stroke="#2F2621" stroke-width="2.8" stroke-linecap="round"/>
-              <circle cx="25" cy="43" r="2.2" fill="#2F2621"/>
-              <line x1="38" y1="41" x2="49" y2="39" stroke="#2F2621" stroke-width="2.8" stroke-linecap="round"/>
-              <circle cx="43" cy="43" r="2.2" fill="#2F2621"/>
-              <!-- 一顆會呼吸的鼻涕泡泡 -->
-              <circle class="anim-snot" cx="38" cy="54" r="6" fill="#CBEAFF" stroke="#2F2621" stroke-width="2"/>
-              <!-- 小呆嘴 -->
-              <path d="M29 58 L35 58" stroke="#2F2621" stroke-width="2.6" stroke-linecap="round"/>
-            </g>
-          </g>
+          <!-- 唯一絕對主角：超大隻阿歪 -->
+          <g class="anim-ug-main">
+            <!-- 頭頂三根風中凌亂呆毛 -->
+            <path class="anim-hair" d="M112 40 C102 12, 84 16, 98 42 M118 38 C122 8, 140 8, 128 38 M126 42 C142 18, 158 28, 136 46" fill="none" stroke="#2C231E" stroke-width="4.2" stroke-linecap="round"/>
 
-          <!-- 中間絕對主角：阿歪（軟爛雙下巴＋超誇張大小眼＋大鼻孔＋單顆小暴牙＋麵條手） -->
-          <g transform="translate(96, 12)">
-            <g class="anim-ug-main">
-              <!-- 頭頂三根風中凌亂呆毛 -->
-              <path class="anim-hair" d="M62 24 C56 6, 44 8, 52 24 M64 23 C66 4, 78 4, 70 23 M69 25 C80 10, 90 16, 75 27" fill="none" stroke="#2F2621" stroke-width="3" stroke-linecap="round"/>
-              <!-- 左邊細長麵條手 -->
-              <path class="anim-noodle-l" d="M20 84 C0 78, -6 56, 8 48" fill="none" stroke="#2F2621" stroke-width="3.4" stroke-linecap="round"/>
-              <!-- 右邊細長麵條手 -->
-              <path class="anim-noodle-r" d="M108 82 C128 74, 134 52, 118 44" fill="none" stroke="#2F2621" stroke-width="3.4" stroke-linecap="round"/>
-              <!-- 小短腳 -->
-              <path d="M46 128 L44 143 M82 128 L86 143" stroke="#2F2621" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- 左邊細細亂揮麵條手 -->
+            <path class="anim-noodle-l" d="M52 126 C18 118, 10 86, 30 74" fill="none" stroke="#2C231E" stroke-width="4.6" stroke-linecap="round"/>
+            <!-- 右邊細細亂揮麵條手 -->
+            <path class="anim-noodle-r" d="M188 122 C222 110, 230 78, 208 66" fill="none" stroke="#2C231E" stroke-width="4.6" stroke-linecap="round"/>
 
-              <!-- 歪七扭八軟爛身體＋雙下巴輪廓 -->
-              <path d="M26 50 C20 26, 48 18, 68 22 C96 26, 110 44, 108 76 C106 106, 114 118, 96 128 C78 136, 44 136, 28 126 C12 116, 20 96, 20 74 C20 64, 24 58, 26 50 Z" fill="#FFF3D6" stroke="#2F2621" stroke-width="3.4"/>
-              <!-- 軟爛雙下巴折線 -->
-              <path d="M42 114 Q65 125 88 113" fill="none" stroke="#D7B892" stroke-width="3" stroke-linecap="round"/>
+            <!-- 細細小短腳 -->
+            <path d="M92 184 L88 202 M148 184 L154 202" stroke="#2C231E" stroke-width="4.6" stroke-linecap="round"/>
 
-              <!-- 左眼：超大凸眼白＋微抖小黑點（超醜萌！） -->
-              <ellipse cx="44" cy="56" rx="13" ry="14" fill="#FFFFFF" stroke="#2F2621" stroke-width="3"/>
-              <circle class="anim-eye-drift" cx="47" cy="55" r="3.6" fill="#2F2621"/>
+            <!-- 歪七扭八軟爛大頭身體＋雙下巴 -->
+            <path d="M58 76 C50 40, 92 28, 124 34 C168 40, 190 66, 186 112 C182 156, 194 174, 168 188 C142 200, 90 200, 64 186 C38 172, 50 142, 50 110 C50 96, 56 86, 58 76 Z" fill="#FFF3D6" stroke="#2C231E" stroke-width="4.5"/>
 
-              <!-- 右眼：小小歪豆豆眼（極度不對稱） -->
-              <circle cx="86" cy="60" r="6.5" fill="#FFFFFF" stroke="#2F2621" stroke-width="2.8"/>
-              <circle class="anim-eye-drift" cx="84.5" cy="60.5" r="2.8" fill="#2F2621"/>
+            <!-- 軟爛雙下巴折線 -->
+            <path d="M84 166 Q120 182 156 164" fill="none" stroke="#D9B990" stroke-width="4" stroke-linecap="round"/>
 
-              <!-- 兩個超有戲的朝天大鼻孔 -->
-              <ellipse cx="59" cy="70" rx="3.2" ry="4.5" fill="#2F2621" transform="rotate(-14 59 70)"/>
-              <ellipse cx="71" cy="69" rx="3.2" ry="4.5" fill="#2F2621" transform="rotate(14 71 69)"/>
+            <!-- 左眼：超大凸眼白＋微抖小黑點 -->
+            <ellipse cx="86" cy="88" rx="20" ry="22" fill="#FFFFFF" stroke="#2C231E" stroke-width="4"/>
+            <circle class="anim-eye-drift" cx="92" cy="86" r="5.5" fill="#2C231E"/>
 
-              <!-- 歪歪大腮紅 -->
-              <ellipse cx="30" cy="78" rx="8" ry="4.5" fill="#FFB5C5" opacity="0.85"/>
-              <ellipse cx="96" cy="76" rx="7" ry="4" fill="#FFB5C5" opacity="0.85"/>
+            <!-- 右眼：小小歪豆豆眼（極度不對稱） -->
+            <circle cx="152" cy="94" r="10.5" fill="#FFFFFF" stroke="#2C231E" stroke-width="3.8"/>
+            <circle class="anim-eye-drift" cx="149" cy="95" r="4.4" fill="#2C231E"/>
 
-              <!-- 歪嘴壞笑＋一顆超搶戲的單顆小暴牙 -->
-              <path d="M44 86 Q64 98 86 82" fill="none" stroke="#2F2621" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M55 90 L57 101 L65 99 L64 91 Z" fill="#FFFFFF" stroke="#2F2621" stroke-width="2.6" stroke-linejoin="round"/>
-            </g>
-          </g>
+            <!-- 兩個朝天大鼻孔 -->
+            <ellipse cx="110" cy="108" rx="4.8" ry="6.8" fill="#2C231E" transform="rotate(-14 110 108)"/>
+            <ellipse cx="129" cy="106" rx="4.8" ry="6.8" fill="#2C231E" transform="rotate(14 129 106)"/>
 
-          <!-- 右邊配角：大嘴怪鳥／扁臉鼻孔鴨 -->
-          <g transform="translate(230, 68)">
-            <g class="anim-side-r">
-              <!-- 軟胖身體 -->
-              <path d="M16 44 C14 20, 32 14, 46 20 C62 26, 62 56, 52 72 C40 84, 16 76, 16 44 Z" fill="#FFE878" stroke="#2F2621" stroke-width="3"/>
-              <!-- 兩隻分超開的小眼睛 -->
-              <circle cx="24" cy="34" r="3" fill="#2F2621"/>
-              <circle cx="50" cy="36" r="3.4" fill="#2F2621"/>
-              <!-- 超厚香腸嘟嘟嘴 -->
-              <ellipse cx="37" cy="48" rx="13" ry="7" fill="#FF9F68" stroke="#2F2621" stroke-width="2.8"/>
-              <line x1="26" y1="48" x2="48" y2="48" stroke="#2F2621" stroke-width="2.4"/>
-              <!-- 兩條小短腿 -->
-              <path d="M30 78 L28 90 M44 78 L47 90" stroke="#2F2621" stroke-width="3" stroke-linecap="round"/>
-            </g>
+            <!-- 歪歪粉紅大腮紅 -->
+            <ellipse cx="64" cy="120" rx="12" ry="7" fill="#FFB5C5" opacity="0.88"/>
+            <ellipse cx="168" cy="118" rx="11" ry="6.5" fill="#FFB5C5" opacity="0.88"/>
+
+            <!-- 歪嘴壞笑＋超搶戲單顆小暴牙 -->
+            <path d="M86 132 Q118 150 152 126" fill="none" stroke="#2C231E" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M104 139 L107 156 L120 153 L118 140 Z" fill="#FFFFFF" stroke="#2C231E" stroke-width="3.4" stroke-linejoin="round"/>
           </g>
         </svg>
       </div>
@@ -893,10 +859,10 @@
   </section>
 
   <!-- =========================================================
-       📝 內頁主畫面（極簡大氣：只留感謝 3 件事 × 1 個小任務）
+       📝 內頁主畫面（爽快大氣：大任務看板 → 有選題的3件感恩 → 阿歪大表情）
        ========================================================= -->
   <div class="app-shell hidden" id="appShell">
-    <!-- 頂部極簡導覽列 -->
+    <!-- 極簡頂部列 -->
     <header class="top-bar">
       <div>
         <h1 class="date-heading" id="dateHeading">今天</h1>
@@ -908,56 +874,78 @@
       </div>
     </header>
 
-    <!-- ==================== 畫面 A：寫日記（極簡聚焦） ==================== -->
+    <!-- ==================== 畫面 A：寫今天 ==================== -->
     <main id="writeView">
-      <!-- 輕巧橫向 6 隻真正醜萌心情貼紙（不佔空間、無厚框按鈕） -->
-      <section class="mood-strip-wrap">
-        <div class="mood-strip" id="moodStrip"></div>
-        <div class="mood-whisper" id="moodWhisper">點一隻今天最像妳的醜萌小臉</div>
-      </section>
 
-      <!-- 主角一：今天感謝的 3 件小事 -->
-      <section class="main-card">
-        <div class="card-top-row">
-          <h2 class="card-heading">💛 今天感謝的 3 件小事</h2>
-          <span class="subtle-meta" id="gProgress">0 / 3</span>
-        </div>
-        <div class="gratitude-stack">
-          <div class="g-item" id="gItem1">
-            <div class="g-num">1</div>
-            <textarea class="g-textarea" id="gInput1" rows="2" placeholder="一件今天讓妳覺得不錯的小事..."></textarea>
-          </div>
-          <div class="g-item" id="gItem2">
-            <div class="g-num">2</div>
-            <textarea class="g-textarea" id="gInput2" rows="2" placeholder="一個溫柔的瞬間、食物或小幸運..."></textarea>
-          </div>
-          <div class="g-item" id="gItem3">
-            <div class="g-num">3</div>
-            <textarea class="g-textarea" id="gInput3" rows="2" placeholder="謝謝今天努力生活的自己..."></textarea>
-          </div>
-        </div>
-      </section>
-
-      <!-- 主角二：今日 365 天不重複生活小任務 -->
-      <section class="main-card mission-card" id="missionCard">
-        <div class="card-top-row">
-          <h2 class="card-heading">🎲 今日小樂趣任務</h2>
+      <!-- 主角一：超大爽快「今日 365 天不重複任務」看板 -->
+      <section class="mission-hero" id="missionHero">
+        <div class="done-stamp">今日達成！</div>
+        <div class="mission-hero-top">
+          <span class="mission-kicker">🎲 今日生活小任務</span>
           <button class="text-link-btn" id="shuffleMissionBtn" type="button">換一題</button>
         </div>
-        <div class="mission-body" id="missionText">載入今日任務中...</div>
-        <button class="mission-toggle" id="missionToggleBtn" type="button">
-          ⬜ 我完成這個小任務了！
+
+        <div class="mission-hero-content">
+          <div class="mission-big-text" id="missionText">載入今日任務中...</div>
+          <div class="mission-hero-mascot" id="missionMascotWrap"></div>
+        </div>
+
+        <button class="mission-big-btn" id="missionToggleBtn" type="button">
+          ⬜ 我完成了！爽快打勾
         </button>
       </section>
 
-      <!-- 底部唯一大氣主按鈕 -->
+      <!-- 主角二：有引導選題的「今天感謝的 3 件小事」 -->
+      <section class="main-card">
+        <div class="card-top-row">
+          <h2 class="card-heading">💛 今天感謝的 3 件小事</h2>
+          <button class="text-link-btn" id="shufflePromptsBtn" type="button">換一組選題</button>
+        </div>
+
+        <div class="gratitude-stack">
+          <div class="g-block" id="gBlock1">
+            <div class="g-prompt-row">
+              <div class="g-num">1</div>
+              <div class="g-prompt-label" id="gPrompt1">載入選題...</div>
+            </div>
+            <textarea class="g-textarea" id="gInput1" rows="2" placeholder="隨手寫下一句就好..."></textarea>
+          </div>
+
+          <div class="g-block" id="gBlock2">
+            <div class="g-prompt-row">
+              <div class="g-num">2</div>
+              <div class="g-prompt-label" id="gPrompt2">載入選題...</div>
+            </div>
+            <textarea class="g-textarea" id="gInput2" rows="2" placeholder="隨手寫下一句就好..."></textarea>
+          </div>
+
+          <div class="g-block" id="gBlock3">
+            <div class="g-prompt-row">
+              <div class="g-num">3</div>
+              <div class="g-prompt-label" id="gPrompt3">載入選題...</div>
+            </div>
+            <textarea class="g-textarea" id="gInput3" rows="2" placeholder="隨手寫下一句就好..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 主角三：唯一主角「阿歪」的 6 種超大醜萌表情（3×2 夠大夠清楚） -->
+      <section class="main-card">
+        <div class="card-top-row">
+          <h2 class="card-heading">🎭 今天哪一隻阿歪最像妳？</h2>
+        </div>
+        <div class="mood-grid-big" id="moodGrid"></div>
+        <div class="mood-whisper" id="moodWhisper">點一隻今天最像妳的阿歪</div>
+      </section>
+
+      <!-- 底部唯一大按鈕 -->
       <div class="save-footer">
         <button class="primary-cta" id="saveDiaryBtn" type="button">🐾 蓋章收進日記本</button>
-        <div class="auto-save-note" id="autoSaveNote">打字時會自動存在妳的裝置裡</div>
+        <div class="auto-save-note" id="autoSaveNote">內容會自動存在妳的裝置裡</div>
       </div>
     </main>
 
-    <!-- ==================== 畫面 B：整月貼紙月曆與回憶 ==================== -->
+    <!-- ==================== 畫面 B：整月阿歪表情月曆與回憶 ==================== -->
     <section id="calendarView" class="hidden">
       <div class="main-card">
         <div class="cal-header">
@@ -974,7 +962,6 @@
 
       <div id="historyList"></div>
 
-      <!-- 備份與匯出低調收在最底部 -->
       <div class="backup-bar">
         <button class="text-link-btn" id="exportTxtBtn" type="button">匯出文字檔</button>
         <button class="text-link-btn" id="exportJsonBtn" type="button">下載備份</button>
@@ -987,10 +974,10 @@
   <!-- 蓋章完成慶祝彈窗 -->
   <div class="toast-modal" id="toastModal">
     <div class="toast-box">
-      <div id="toastSvg" style="width:88px;height:88px;margin:0 auto;"></div>
+      <div id="toastSvg" style="width:108px;height:108px;margin:0 auto;"></div>
       <h2 id="toastTitle">蓋章完成！</h2>
       <p id="toastMessage">今天的可愛小碎片已經收進口袋裡囉</p>
-      <button class="primary-cta" id="toastCloseBtn" type="button" style="padding:12px 24px;font-size:1rem;">收下稱讚</button>
+      <button class="primary-cta" id="toastCloseBtn" type="button" style="padding:13px 24px;font-size:1.05rem;">收下稱讚</button>
     </div>
   </div>
 
@@ -998,122 +985,211 @@
   <script src="./missions.js"></script>
   <script>
     /* =====================================================================
-       1. 真正「醜醜可愛」原創心情貼紙庫（大小眼、暴牙、鼻孔、眼神死、雙下巴）
+       1. 唯一靈魂主角「阿歪」的 6 種醜萌大表情（同一個角色、百變崩壞顏藝！）
        ===================================================================== */
+    // 共用的阿歪頭型＋三根呆毛＋雙下巴外殼，保證 100% 是同一隻主角
+    function buildAWaiSvg(faceInner, fillColor = '#FFF3D6') {
+      return `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- 三根凌亂呆毛 -->
+          <path d="M46 18 C42 6, 33 8, 40 20 M49 17 C51 4, 60 4, 54 17 M53 19 C61 9, 69 13, 58 21" fill="none" stroke="#2C231E" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 阿歪招牌歪七扭八大頭＋雙下巴 -->
+          <path d="M22 36 C18 20, 38 14, 52 17 C72 20, 82 32, 80 54 C78 76, 84 84, 72 90 C60 96, 36 96, 24 89 C12 82, 18 68, 18 52 C18 46, 21 41, 22 36 Z" fill="${fillColor}" stroke="#2C231E" stroke-width="3.4"/>
+          <path d="M35 80 Q50 87 66 79" fill="none" stroke="#D8B88E" stroke-width="2.6" stroke-linecap="round"/>
+          ${faceInner}
+        </svg>`;
+    }
+
     const MOODS = [
       {
-        id: 'happy-bucktooth',
+        id: 'awai-happy',
         label: '爽歪歪',
-        whisper: '阿歪露暴牙大笑：今天運氣不錯喔，牙齒都笑飛出來了！',
-        svg: `
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 42 C14 20, 32 14, 44 16 C62 18, 66 36, 64 52 C62 68, 22 70, 16 42 Z" fill="#FFF3D6" stroke="#2F2621" stroke-width="3"/>
-            <path d="M24 34 Q31 26 37 35" fill="none" stroke="#2F2621" stroke-width="3" stroke-linecap="round"/>
-            <path d="M46 31 Q53 23 59 33" fill="none" stroke="#2F2621" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="38" cy="42" r="2.2" fill="#2F2621"/>
-            <circle cx="46" cy="41" r="2.2" fill="#2F2621"/>
-            <path d="M26 50 Q42 64 58 47" fill="#FF8FA3" stroke="#2F2621" stroke-width="2.8" stroke-linecap="round"/>
-            <rect x="36" y="51" width="7" height="8" rx="1.5" fill="#FFFFFF" stroke="#2F2621" stroke-width="2.2"/>
-            <rect x="44" y="50" width="6" height="7" rx="1.5" fill="#FFFFFF" stroke="#2F2621" stroke-width="2.2"/>
-          </svg>`
+        whisper: '阿歪露大暴牙笑瘋：今天有爽到喔，牙齒都要笑飛出來啦！',
+        svg: buildAWaiSvg(`
+          <path d="M29 44 Q37 34 45 45" fill="none" stroke="#2C231E" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M56 41 Q64 32 71 42" fill="none" stroke="#2C231E" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="46" cy="52" rx="2.6" ry="3.6" fill="#2C231E"/>
+          <ellipse cx="55" cy="51" rx="2.6" ry="3.6" fill="#2C231E"/>
+          <ellipse cx="26" cy="58" rx="6" ry="3.5" fill="#FFB5C5"/>
+          <ellipse cx="73" cy="57" rx="6" ry="3.5" fill="#FFB5C5"/>
+          <path d="M33 61 Q50 76 68 58" fill="#FF8FA3" stroke="#2C231E" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="44" y="62" width="9" height="10" rx="1.5" fill="#FFFFFF" stroke="#2C231E" stroke-width="2.5"/>
+        `)
       },
       {
-        id: 'dead-eyes',
+        id: 'awai-dead',
         label: '眼神死',
-        whisper: '眼神死小豆說：靈魂已出走，但能呼吸就很棒了。',
-        svg: `
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 16 Q35 6 28 9 M40 16 Q47 6 53 11" fill="none" stroke="#5A9A68" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 46 C15 24, 29 16, 42 18 C58 20, 64 36, 61 56 C58 70, 22 70, 18 46 Z" fill="#DDF0C8" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="30" cy="41" r="7" fill="#FFF" stroke="#2F2621" stroke-width="2.6"/>
-            <line x1="22" y1="38" x2="38" y2="39" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="30" cy="43" r="2" fill="#2F2621"/>
-            <circle cx="51" cy="42" r="6" fill="#FFF" stroke="#2F2621" stroke-width="2.6"/>
-            <line x1="44" y1="39" x2="58" y2="38" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="51" cy="43" r="2" fill="#2F2621"/>
-            <circle cx="45" cy="54" r="5" fill="#CBEAFF" stroke="#2F2621" stroke-width="2"/>
-            <line x1="33" y1="57" x2="42" y2="57" stroke="#2F2621" stroke-width="2.8" stroke-linecap="round"/>
-          </svg>`
+        whisper: '阿歪眼神死吹鼻涕泡：靈魂暫時離家出走，但活著就很強！',
+        svg: buildAWaiSvg(`
+          <circle cx="37" cy="45" r="9" fill="#FFFFFF" stroke="#2C231E" stroke-width="3"/>
+          <line x1="27" y1="42" x2="47" y2="43" stroke="#2C231E" stroke-width="3.4"/>
+          <circle cx="38" cy="47" r="2.5" fill="#2C231E"/>
+          <circle cx="63" cy="47" r="6" fill="#FFFFFF" stroke="#2C231E" stroke-width="2.8"/>
+          <line x1="56" y1="45" x2="70" y2="44" stroke="#2C231E" stroke-width="3.2"/>
+          <circle cx="63" cy="48" r="2.2" fill="#2C231E"/>
+          <ellipse cx="46" cy="56" rx="2.3" ry="3.2" fill="#2C231E"/>
+          <ellipse cx="54" cy="56" rx="2.3" ry="3.2" fill="#2C231E"/>
+          <circle cx="57" cy="64" r="6" fill="#CBEAFF" stroke="#2C231E" stroke-width="2.4"/>
+          <line x1="40" y1="68" x2="52" y2="68" stroke="#2C231E" stroke-width="3" stroke-linecap="round"/>
+        `)
       },
       {
-        id: 'shy-lips',
+        id: 'awai-shy',
         label: '小確幸',
-        whisper: '香腸嘴小鴨嘟嘴：嘿嘿，今天被小小幸福撞了一下！',
-        svg: `
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 44 C15 22, 30 16, 42 18 C58 20, 65 36, 62 56 C59 69, 20 68, 17 44 Z" fill="#FFE878" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="27" cy="36" r="2.8" fill="#2F2621"/>
-            <circle cx="54" cy="38" r="3.4" fill="#2F2621"/>
-            <ellipse cx="22" cy="46" rx="5.5" ry="3.5" fill="#FF9EB5"/>
-            <ellipse cx="58" cy="47" rx="5.5" ry="3.5" fill="#FF9EB5"/>
-            <ellipse cx="40" cy="51" rx="12" ry="6.5" fill="#FF9F68" stroke="#2F2621" stroke-width="2.6"/>
-            <line x1="30" y1="51" x2="50" y2="51" stroke="#2F2621" stroke-width="2.2"/>
-          </svg>`
+        whisper: '阿歪嘟香腸嘴害羞：嘿嘿，今天被小小幸福撞了一下！',
+        svg: buildAWaiSvg(`
+          <circle cx="37" cy="45" r="8" fill="#FFFFFF" stroke="#2C231E" stroke-width="3"/>
+          <circle cx="39" cy="45" r="3" fill="#2C231E"/>
+          <circle cx="64" cy="47" r="5" fill="#FFFFFF" stroke="#2C231E" stroke-width="2.8"/>
+          <circle cx="63" cy="47" r="2.3" fill="#2C231E"/>
+          <ellipse cx="26" cy="57" rx="7" ry="4.5" fill="#FF9EB5"/>
+          <ellipse cx="73" cy="57" rx="7" ry="4.5" fill="#FF9EB5"/>
+          <ellipse cx="50" cy="64" rx="11" ry="6.5" fill="#FF9F68" stroke="#2C231E" stroke-width="2.8"/>
+          <line x1="41" y1="64" x2="59" y2="64" stroke="#2C231E" stroke-width="2.4"/>
+        `)
       },
       {
-        id: 'melted-chin',
+        id: 'awai-tired',
         label: '已融化',
-        whisper: '融化雙下巴精靈：辛苦了，今天准許妳原地癱成一灘泥。',
-        svg: `
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 56 C10 38, 24 22, 40 22 C56 22, 70 38, 70 56 C70 67, 56 68, 40 68 C24 68, 10 67, 10 56 Z" fill="#E8D2B5" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="30" cy="41" r="2.8" fill="#2F2621"/>
-            <circle cx="50" cy="43" r="2.8" fill="#2F2621"/>
-            <path d="M24 47 Q30 51 36 47 M44 49 Q50 53 56 49" fill="none" stroke="#8C7AA9" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M34 56 Q40 53 46 56" fill="none" stroke="#2F2621" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M24 62 Q40 67 56 62" fill="none" stroke="#C7A680" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>`
+        whisper: '黑眼圈阿歪：辛苦了！今天准許妳原地癱成一坨軟麻糬。',
+        svg: buildAWaiSvg(`
+          <circle cx="36" cy="47" r="3.4" fill="#2C231E"/>
+          <circle cx="63" cy="49" r="3.4" fill="#2C231E"/>
+          <path d="M29 53 Q36 58 44 53 M56 55 Q63 60 70 55" fill="none" stroke="#8C7AA9" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="46" cy="57" rx="2.2" ry="3" fill="#2C231E"/>
+          <ellipse cx="54" cy="57" rx="2.2" ry="3" fill="#2C231E"/>
+          <path d="M41 68 Q50 63 59 68" fill="none" stroke="#2C231E" stroke-width="3" stroke-linecap="round"/>
+          <text x="72" y="34" font-size="12" font-weight="900" fill="#2C231E">zZ</text>
+        `, '#F2E4CE')
       },
       {
-        id: 'puffy-mad',
+        id: 'awai-mad',
         label: '氣噗噗',
-        whisper: '鼻孔噴氣怪說：先呼一口氣，我們找 3 件小好事壓壓驚！',
-        svg: `
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 46 C16 24, 30 18, 40 18 C54 18, 64 26, 62 48 C60 66, 20 66, 18 46 Z" fill="#FFD6E0" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="29" cy="39" r="7" fill="#FFF" stroke="#2F2621" stroke-width="2.6"/>
-            <circle cx="30" cy="39" r="2" fill="#2F2621"/>
-            <circle cx="52" cy="38" r="5.5" fill="#FFF" stroke="#2F2621" stroke-width="2.6"/>
-            <circle cx="51" cy="38" r="2" fill="#2F2621"/>
-            <path d="M22 29 L36 33 M58 29 L45 33" stroke="#2F2621" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="37" cy="48" r="2.6" fill="#2F2621"/>
-            <circle cx="44" cy="48" r="2.6" fill="#2F2621"/>
-            <path d="M31 58 Q40 52 50 58" fill="none" stroke="#2F2621" stroke-width="2.8" stroke-linecap="round"/>
-          </svg>`
+        whisper: '鼻孔噴氣阿歪：先呼一大口氣，我們找 3 件好事壓壓驚！',
+        svg: buildAWaiSvg(`
+          <circle cx="36" cy="46" r="9.5" fill="#FFFFFF" stroke="#2C231E" stroke-width="3"/>
+          <circle cx="37" cy="46" r="2.6" fill="#2C231E"/>
+          <circle cx="64" cy="46" r="7" fill="#FFFFFF" stroke="#2C231E" stroke-width="2.8"/>
+          <circle cx="63" cy="46" r="2.4" fill="#2C231E"/>
+          <path d="M27 34 L45 40 M73 34 L56 40" stroke="#2C231E" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="45" cy="56" r="3.2" fill="#2C231E"/>
+          <circle cx="55" cy="56" r="3.2" fill="#2C231E"/>
+          <path d="M37 69 Q50 61 63 69" fill="none" stroke="#2C231E" stroke-width="3.2" stroke-linecap="round"/>
+        `, '#FFE4E8')
       },
       {
-        id: 'goofy-crazy',
+        id: 'awai-crazy',
         label: '莫名發瘋',
-        whisper: '鬥雞眼阿呆吐舌頭：不知道在好笑什麼，但開心就對了！',
-        svg: `
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 44 C15 22, 32 16, 44 18 C60 20, 65 36, 62 54 C59 68, 22 68, 18 44 Z" fill="#E5D9FF" stroke="#2F2621" stroke-width="3"/>
-            <circle cx="30" cy="38" r="7.5" fill="#FFF" stroke="#2F2621" stroke-width="2.6"/>
-            <circle cx="34" cy="39" r="2.6" fill="#2F2621"/>
-            <circle cx="51" cy="41" r="6" fill="#FFF" stroke="#2F2621" stroke-width="2.6"/>
-            <circle cx="47.5" cy="40" r="2.3" fill="#2F2621"/>
-            <path d="M28 52 Q40 60 54 50" fill="none" stroke="#2F2621" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M40 54 C42 66, 52 65, 49 52" fill="#FF8FA3" stroke="#2F2621" stroke-width="2.4"/>
-          </svg>`
+        whisper: '鬥雞眼阿歪吐舌：不知道在好笑什麼，反正爽就對了！',
+        svg: buildAWaiSvg(`
+          <circle cx="37" cy="45" r="9.5" fill="#FFFFFF" stroke="#2C231E" stroke-width="3"/>
+          <circle cx="42" cy="46" r="3.2" fill="#2C231E"/>
+          <circle cx="63" cy="47" r="7" fill="#FFFFFF" stroke="#2C231E" stroke-width="2.8"/>
+          <circle cx="59" cy="46" r="2.8" fill="#2C231E"/>
+          <ellipse cx="47" cy="55" rx="2.3" ry="3.2" fill="#2C231E"/>
+          <ellipse cx="54" cy="55" rx="2.3" ry="3.2" fill="#2C231E"/>
+          <path d="M35 64 Q50 72 66 62" fill="none" stroke="#2C231E" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M49 66 C52 80, 64 78, 60 64" fill="#FF8FA3" stroke="#2C231E" stroke-width="2.8"/>
+        `)
       }
+    ];
+
+    // 任務看板右側大隻阿歪（未完成：張大眼等你完成｜已完成：爽歪歪露暴牙慶祝）
+    const MISSION_MASCOT_TODO = buildAWaiSvg(`
+      <circle cx="36" cy="46" r="9.5" fill="#FFFFFF" stroke="#2C231E" stroke-width="3.2"/>
+      <circle cx="39" cy="45" r="3.2" fill="#2C231E"/>
+      <circle cx="64" cy="48" r="6" fill="#FFFFFF" stroke="#2C231E" stroke-width="3"/>
+      <circle cx="62" cy="48" r="2.6" fill="#2C231E"/>
+      <ellipse cx="46" cy="57" rx="2.6" ry="3.6" fill="#2C231E"/>
+      <ellipse cx="55" cy="56" rx="2.6" ry="3.6" fill="#2C231E"/>
+      <ellipse cx="26" cy="61" rx="6" ry="3.5" fill="#FFB5C5"/>
+      <ellipse cx="73" cy="60" rx="6" ry="3.5" fill="#FFB5C5"/>
+      <path d="M36 66 Q50 74 64 64" fill="none" stroke="#2C231E" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M45 69 L47 77 L54 76 L53 69 Z" fill="#FFFFFF" stroke="#2C231E" stroke-width="2.4"/>
+    `);
+
+    const MISSION_MASCOT_DONE = MOODS[0].svg;
+
+    /* =====================================================================
+       2. 感恩 3 件小事「每日引導選題組」（12 組 36 道不重複好寫選題）
+       ===================================================================== */
+    const GRATITUDE_PROMPT_SETS = [
+      [
+        '今天吃到或喝到最療癒的一口是什麼？',
+        '今天有哪個瞬間覺得「還好有這樣」或很順利？',
+        '今天最想拍拍自己肩膀稱讚哪一件小事？'
+      ],
+      [
+        '今天身體哪個瞬間覺得很舒服或放鬆？',
+        '今天看到最順眼、可愛或漂亮的一幕是？',
+        '今天有哪一個人（或陌生人）讓妳覺得挺溫暖的？'
+      ],
+      [
+        '今天哪一樣隨手用到的物品幫了妳大忙？',
+        '今天省下了一點時間、力氣或沒遇上倒楣事的是？',
+        '今天妳對自己做過最溫柔的一個小決定是？'
+      ],
+      [
+        '今天哪一口美食、飲料或香味讓妳心情變好？',
+        '今天收到的一句好話、貼圖或小微笑是？',
+        '今天順利解決或完成的一件日常小事是？'
+      ],
+      [
+        '今天天氣、光線或空氣裡讓妳舒服的地方是？',
+        '今天在生活中意外發現的一個小幸運是？',
+        '謝謝今天依然乖乖撐住、好好生活的自己哪一點？'
+      ],
+      [
+        '今天讓妳嘴角不小心上揚 1 秒的小插曲是？',
+        '今天有哪個空間、角落或棉被讓妳覺得很安心？',
+        '最近覺得「幸好當初有這樣做」的一件小事是？'
+      ],
+      [
+        '今天聽到覺得好聽、療癒或舒服的一個聲音是？',
+        '今天有人默默幫了妳一把（或提供便利服務）的是？',
+        '今天妳展現了耐心、善良或冷靜的瞬間是？'
+      ],
+      [
+        '今天身上穿得最舒服的一件衣服、鞋子或配件是？',
+        '今天學到或突然想通的一個小小靈感是？',
+        '今天讓妳覺得「這樣就夠好了」的一個片刻是？'
+      ],
+      [
+        '今天手機或電腦幫妳省事、帶來快樂的小瞬間是？',
+        '今天想起某個家人、朋友或毛孩覺得很幸福的是？',
+        '今天允許自己偷懶、喘口氣或放鬆的時刻是？'
+      ],
+      [
+        '今天出門或在家裡遇到最順心的一件小事是？',
+        '今天擁有一件平常容易忽略、其實很幸福的日常是？',
+        '明天有一件讓妳有點小小期待的事情是？'
+      ],
+      [
+        '今天哪一個小細節讓妳覺得世界其實挺可愛的？',
+        '今天跟誰的相處或一句對話讓妳覺得自在？',
+        '今天做完之後覺得心裡清爽一點的一件事是？'
+      ],
+      [
+        '今天最值得頒發「今日 MVP 獎」的人事物是？',
+        '今天一個沒什麼大道理、但就是很喜歡的小瞬間是？',
+        '對今天的自己說一句真心感謝的話：'
+      ]
     ];
 
     const COVER_QUOTES = [
       '阿歪說：今天也活著，超棒der！',
-      '阿歪露暴牙：快寫 3 件小好事給我吃～',
+      '阿歪露暴牙：先把大任務秒殺，再寫 3 件好事！',
       '雙下巴認證：妳今天已經很努力了！',
-      '小提醒：就算只是睡飽吃飽，也超值得感謝！',
-      '鼻孔噴氣祝福：今天會有莫名其妙的小好運！',
-      '眼神死小豆：慢慢來沒關係，反正地球自己會轉。'
+      '阿歪提醒：就算只是睡飽吃飽，也超值得感謝！',
+      '鼻孔噴氣祝福：今天會有莫名其妙的小好運！'
     ];
 
-    // 備援題庫（防止外部 missions.js 未載入）
     const MISSIONS = (Array.isArray(window.DAILY_MISSIONS) && window.DAILY_MISSIONS.length > 0)
       ? window.DAILY_MISSIONS
       : ['抬頭看天空 30 秒，幫今天看到最可愛的一朵雲取名字。'];
 
     /* =====================================================================
-       2. 資料讀寫與 365 天不重複任務配對邏輯
+       3. 資料讀寫與 365 天不重複任務配對邏輯
        ===================================================================== */
     const STORAGE_KEY = 'cute_ugly_gratitude_diary_v1';
 
@@ -1131,7 +1207,6 @@
       return `${y}年${m}月${d}日 週${w[dt.getDay()]}`;
     }
 
-    // 依據「一年中的第幾天 (1~365)」決定當日專屬任務，保證全年 365 天不重複
     function getDayOfYearIndex(dateKey) {
       const [y, m, d] = dateKey.split('-').map(Number);
       const start = new Date(y, 0, 0);
@@ -1166,12 +1241,20 @@
     let calMonth = nowInit.getMonth();
 
     function getOrCreateEntry(dateKey) {
-      if (allEntries[dateKey]) return allEntries[dateKey];
+      if (allEntries[dateKey]) {
+        // 相容舊資料補上 promptSetIndex
+        if (typeof allEntries[dateKey].promptSetIndex !== 'number') {
+          allEntries[dateKey].promptSetIndex = getDayOfYearIndex(dateKey) % GRATITUDE_PROMPT_SETS.length;
+        }
+        return allEntries[dateKey];
+      }
+      const doy = getDayOfYearIndex(dateKey);
       return {
         dateKey,
         moodId: '',
-        missionIndex: getDayOfYearIndex(dateKey),
+        missionIndex: doy,
         missionDone: false,
+        promptSetIndex: doy % GRATITUDE_PROMPT_SETS.length,
         gratitudes: ['', '', ''],
         updatedAt: null
       };
@@ -1180,7 +1263,7 @@
     let currentEntry = getOrCreateEntry(currentDateKey);
 
     /* =====================================================================
-       3. DOM 元件
+       4. DOM 元件
        ===================================================================== */
     const coverScreen = document.getElementById('coverScreen');
     const coverStage = document.getElementById('coverStage');
@@ -1196,24 +1279,31 @@
     const writeView = document.getElementById('writeView');
     const calendarView = document.getElementById('calendarView');
 
-    const moodStrip = document.getElementById('moodStrip');
-    const moodWhisper = document.getElementById('moodWhisper');
+    const missionHero = document.getElementById('missionHero');
+    const missionText = document.getElementById('missionText');
+    const missionMascotWrap = document.getElementById('missionMascotWrap');
+    const shuffleMissionBtn = document.getElementById('shuffleMissionBtn');
+    const missionToggleBtn = document.getElementById('missionToggleBtn');
+
+    const shufflePromptsBtn = document.getElementById('shufflePromptsBtn');
+    const gPrompts = [
+      document.getElementById('gPrompt1'),
+      document.getElementById('gPrompt2'),
+      document.getElementById('gPrompt3')
+    ];
     const gInputs = [
       document.getElementById('gInput1'),
       document.getElementById('gInput2'),
       document.getElementById('gInput3')
     ];
-    const gItems = [
-      document.getElementById('gItem1'),
-      document.getElementById('gItem2'),
-      document.getElementById('gItem3')
+    const gBlocks = [
+      document.getElementById('gBlock1'),
+      document.getElementById('gBlock2'),
+      document.getElementById('gBlock3')
     ];
-    const gProgress = document.getElementById('gProgress');
 
-    const missionCard = document.getElementById('missionCard');
-    const missionText = document.getElementById('missionText');
-    const shuffleMissionBtn = document.getElementById('shuffleMissionBtn');
-    const missionToggleBtn = document.getElementById('missionToggleBtn');
+    const moodGrid = document.getElementById('moodGrid');
+    const moodWhisper = document.getElementById('moodWhisper');
     const saveDiaryBtn = document.getElementById('saveDiaryBtn');
     const autoSaveNote = document.getElementById('autoSaveNote');
 
@@ -1230,61 +1320,64 @@
     const toastCloseBtn = document.getElementById('toastCloseBtn');
 
     /* =====================================================================
-       4. 畫面渲染
+       5. 畫面渲染
        ===================================================================== */
-    function renderMoodStrip() {
-      moodStrip.innerHTML = '';
-      MOODS.forEach(m => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'mood-sticker-btn' + (currentEntry.moodId === m.id ? ' selected' : '');
-        btn.innerHTML = `${m.svg}<span>${m.label}</span>`;
-        btn.addEventListener('click', () => {
-          currentEntry.moodId = m.id;
-          persistDraft();
-          renderMoodStrip();
-        });
-        moodStrip.appendChild(btn);
-      });
-
-      const active = MOODS.find(m => m.id === currentEntry.moodId);
-      moodWhisper.textContent = active ? active.whisper : '點一隻今天最像妳的醜萌小臉';
-    }
-
-    function renderGratitudes() {
-      let count = 0;
-      gInputs.forEach((el, idx) => {
-        const val = (currentEntry.gratitudes && currentEntry.gratitudes[idx]) || '';
-        el.value = val;
-        if (val.trim()) {
-          count += 1;
-          gItems[idx].classList.add('filled');
-        } else {
-          gItems[idx].classList.remove('filled');
-        }
-      });
-      gProgress.textContent = count === 3 ? '3 / 3 滿分' : `${count} / 3`;
-    }
-
     function renderMission() {
       const idx = (currentEntry.missionIndex || 0) % MISSIONS.length;
       missionText.textContent = MISSIONS[idx];
       if (currentEntry.missionDone) {
-        missionCard.classList.add('done');
-        missionToggleBtn.textContent = '✅ 今日小樂趣已達成！';
+        missionHero.classList.add('done');
+        missionToggleBtn.textContent = '✅ 已完成！今天超爽快！';
+        missionMascotWrap.innerHTML = MISSION_MASCOT_DONE;
       } else {
-        missionCard.classList.remove('done');
-        missionToggleBtn.textContent = '⬜ 我完成這個小任務了！';
+        missionHero.classList.remove('done');
+        missionToggleBtn.textContent = '⬜ 我完成了！爽快打勾';
+        missionMascotWrap.innerHTML = MISSION_MASCOT_TODO;
       }
+    }
+
+    function renderGratitudes() {
+      const setIdx = (currentEntry.promptSetIndex || 0) % GRATITUDE_PROMPT_SETS.length;
+      const prompts = GRATITUDE_PROMPT_SETS[setIdx];
+
+      gPrompts.forEach((labelEl, idx) => {
+        labelEl.textContent = prompts[idx];
+      });
+
+      gInputs.forEach((el, idx) => {
+        const val = (currentEntry.gratitudes && currentEntry.gratitudes[idx]) || '';
+        el.value = val;
+        if (val.trim()) gBlocks[idx].classList.add('filled');
+        else gBlocks[idx].classList.remove('filled');
+      });
+    }
+
+    function renderMoodGrid() {
+      moodGrid.innerHTML = '';
+      MOODS.forEach(m => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mood-face-btn' + (currentEntry.moodId === m.id ? ' selected' : '');
+        btn.innerHTML = `${m.svg}<span>${m.label}</span>`;
+        btn.addEventListener('click', () => {
+          currentEntry.moodId = m.id;
+          persistDraft();
+          renderMoodGrid();
+        });
+        moodGrid.appendChild(btn);
+      });
+
+      const active = MOODS.find(m => m.id === currentEntry.moodId);
+      moodWhisper.textContent = active ? active.whisper : '點一隻今天最像妳的阿歪';
     }
 
     function renderWriteView() {
       const isToday = currentDateKey === todayKey;
       dateHeading.textContent = isToday ? '今天' : formatPrettyDate(currentDateKey);
       dateSub.textContent = isToday ? formatPrettyDate(currentDateKey) : '正在補寫或回顧這一天';
-      renderMoodStrip();
-      renderGratitudes();
       renderMission();
+      renderGratitudes();
+      renderMoodGrid();
     }
 
     function renderCalendarView() {
@@ -1338,7 +1431,6 @@
         calGrid.appendChild(btn);
       }
 
-      // 渲染當月日記回憶列表
       const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
       const keys = Object.keys(allEntries)
         .filter(k => k.startsWith(prefix))
@@ -1368,7 +1460,7 @@
               ${mood ? `<span class="history-mini-svg">${mood.svg}</span>` : '<span>📝</span>'}
               <span>${formatPrettyDate(k)}</span>
             </div>
-            <span class="subtle-meta">點一下修改</span>
+            <span style="font-size:0.86rem;color:var(--ink-soft);font-weight:700;">點一下修改</span>
           </div>
           ${filled.length > 0 ? `<ul class="history-ul">${filled.map(t => `<li>💛 ${escapeHtml(t)}</li>`).join('')}</ul>` : ''}
           <div class="history-mission-line ${e.missionDone ? 'done' : ''}">
@@ -1418,8 +1510,8 @@
     }
 
     function launchConfetti() {
-      const colors = ['#FFE878', '#FFD6E0', '#D5F3DF', '#CBEAFF', '#E5D9FF'];
-      for (let i = 0; i < 22; i++) {
+      const colors = ['#FFE875', '#FFD4DF', '#C9F2D7', '#CBEAFF', '#E5D9FF'];
+      for (let i = 0; i < 28; i++) {
         const p = document.createElement('div');
         p.className = 'confetti-piece';
         p.style.left = Math.random() * 100 + 'vw';
@@ -1438,7 +1530,7 @@
     }
 
     /* =====================================================================
-       5. 事件綁定
+       6. 事件綁定
        ===================================================================== */
     coverStage.addEventListener('click', () => {
       coverQuoteIdx = (coverQuoteIdx + 1) % COVER_QUOTES.length;
@@ -1460,9 +1552,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    toggleCalBtn.addEventListener('click', () => {
-      setCalendarMode(!isCalendarOpen);
-    });
+    toggleCalBtn.addEventListener('click', () => setCalendarMode(!isCalendarOpen));
 
     calPrevBtn.addEventListener('click', () => {
       calMonth -= 1;
@@ -1474,15 +1564,6 @@
       calMonth += 1;
       if (calMonth > 11) { calMonth = 0; calYear += 1; }
       renderCalendarView();
-    });
-
-    gInputs.forEach((input, idx) => {
-      input.addEventListener('input', (e) => {
-        if (!currentEntry.gratitudes) currentEntry.gratitudes = ['', '', ''];
-        currentEntry.gratitudes[idx] = e.target.value;
-        persistDraft();
-        renderGratitudes();
-      });
     });
 
     shuffleMissionBtn.addEventListener('click', () => {
@@ -1501,24 +1582,38 @@
       if (currentEntry.missionDone) launchConfetti();
     });
 
+    shufflePromptsBtn.addEventListener('click', () => {
+      currentEntry.promptSetIndex = ((currentEntry.promptSetIndex || 0) + 1) % GRATITUDE_PROMPT_SETS.length;
+      persistDraft();
+      renderGratitudes();
+    });
+
+    gInputs.forEach((input, idx) => {
+      input.addEventListener('input', (e) => {
+        if (!currentEntry.gratitudes) currentEntry.gratitudes = ['', '', ''];
+        currentEntry.gratitudes[idx] = e.target.value;
+        persistDraft();
+        renderGratitudes();
+      });
+    });
+
     saveDiaryBtn.addEventListener('click', () => {
       persistDraft();
       const filled = (currentEntry.gratitudes || []).filter(t => t.trim()).length;
       const mood = MOODS.find(m => m.id === currentEntry.moodId);
       launchConfetti();
       if (filled === 3 && currentEntry.missionDone) {
-        showToast('今日大滿貫！', '3 件感恩＋生活小任務全破關，阿歪起立鼓掌！', mood ? mood.svg : MOODS[0].svg);
+        showToast('今日大滿貫！超爽快！', '任務達成＋3 件感恩全寫完，阿歪起立鼓掌！', mood ? mood.svg : MOODS[0].svg);
       } else if (filled > 0 || currentEntry.missionDone || currentEntry.moodId) {
         showToast('蓋章收好囉！', '今天的可愛碎片已經好好存起來了 💛', mood ? mood.svg : MOODS[0].svg);
       } else {
-        showToast('還沒寫內容喔！', '可以先點一隻醜萌小臉，或寫下 1 件小小的好事', MOODS[1].svg);
+        showToast('還沒寫內容喔！', '可以先打勾上面的小任務，或挑一題感恩寫一句試試看', MOODS[1].svg);
       }
     });
 
     toastCloseBtn.addEventListener('click', () => toastModal.classList.remove('show'));
     toastModal.addEventListener('click', (e) => { if (e.target === toastModal) toastModal.classList.remove('show'); });
 
-    // 匯出與備份功能
     function downloadFile(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
