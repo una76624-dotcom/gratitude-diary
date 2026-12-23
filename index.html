@@ -161,7 +161,7 @@
       color: var(--ink-soft);
     }
 
-    /* 封面大張醜萌動物大合照插畫框 */
+    /* 封面大張醜萌動物大合照插畫框（支援點擊互動彈跳） */
     .cover-art-frame {
       background: #FFFDF5;
       border: 3px solid var(--ink);
@@ -170,6 +170,151 @@
       margin-bottom: 18px;
       box-shadow: 3px 3px 0px var(--ink);
       position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .cover-art-frame:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================
+       ✨ 封面主圖與角色可愛動態動畫
+       ========================================= */
+    /* 背景小星星旋轉閃爍 */
+    .anim-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkle 2.6s ease-in-out infinite;
+    }
+
+    /* 背景小愛心與圓點上下飄浮 */
+    .anim-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    .anim-float-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gentleFloat 3.6s ease-in-out infinite 0.6s;
+    }
+
+    /* 水豚：像泡溫泉一樣慵懶慢晃 */
+    .anim-capybara {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: capySway 3.4s ease-in-out infinite;
+    }
+
+    /* 歪嘴小狗：開心Ｑ彈小跳動 */
+    .anim-dog {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: dogBounce 2.2s ease-in-out infinite;
+    }
+
+    /* 小狗耳朵一左一右俏皮搖擺 */
+    .anim-ear-left {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: earWiggleL 2.2s ease-in-out infinite;
+    }
+
+    .anim-ear-right {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: earWiggleR 2.2s ease-in-out infinite;
+    }
+
+    /* 小狗捧著的小愛心噗通跳動 */
+    .anim-heartbeat {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    /* 麻糬：軟綿綿Ｑ彈壓扁回彈 */
+    .anim-mochi {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: mochiSquish 2.5s ease-in-out infinite;
+    }
+
+    /* 內頁頂部吉祥物常駐輕輕搖擺 */
+    .mascot-btn svg {
+      animation: mascotIdle 3s ease-in-out infinite;
+    }
+
+    /* 選中心情貼紙時的果凍彈跳 */
+    .mood-item.selected .mood-svg {
+      animation: jellyPop 0.55s ease;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.18) rotate(18deg); opacity: 0.78; }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes capySway {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-3px); }
+    }
+
+    @keyframes dogBounce {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      40% { transform: translateY(-7px) scale(0.98, 1.03); }
+      65% { transform: translateY(0px) scale(1.03, 0.97); }
+    }
+
+    @keyframes earWiggleL {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-11deg); }
+    }
+
+    @keyframes earWiggleR {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(11deg); }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.18); }
+      60% { transform: scale(0.96); }
+    }
+
+    @keyframes mochiSquish {
+      0%, 100% { transform: scale(1, 1); }
+      45% { transform: scale(1.07, 0.91); }
+      70% { transform: scale(0.96, 1.05); }
+    }
+
+    @keyframes mascotIdle {
+      0%, 100% { transform: rotate(-3deg) translateY(0px); }
+      50% { transform: rotate(3deg) translateY(-2.5px); }
+    }
+
+    @keyframes jellyPop {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.16, 0.88); }
+      55% { transform: scale(0.92, 1.12); }
+      80% { transform: scale(1.04, 0.97); }
+      100% { transform: scale(1, 1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-star, .anim-float, .anim-float-slow, .anim-capybara,
+      .anim-dog, .anim-ear-left, .anim-ear-right, .anim-heartbeat,
+      .anim-mochi, .mascot-btn svg {
+        animation: none !important;
+      }
     }
 
     .cover-mini-stats {
@@ -1091,53 +1236,59 @@
         <p class="cover-subtitle">把今天發光的小碎片，通通收進口袋 🐾</p>
       </div>
 
-      <!-- 封面醜萌小夥伴大合照（水豚＋歪嘴小狗＋小麻糬） -->
-      <div class="cover-art-frame">
-        <svg viewBox="0 0 300 135" width="100%" height="135" xmlns="http://www.w3.org/2000/svg">
+      <!-- 封面醜萌小夥伴動態大合照（點擊也會撒花互動） -->
+      <div class="cover-art-frame" id="coverArtFrame" title="點我們一下看看！">
+        <svg viewBox="0 0 300 138" width="100%" height="138" xmlns="http://www.w3.org/2000/svg">
           <!-- 背景漂浮小星星與愛心塗鴉 -->
-          <path d="M26 26 L30 16 L34 26 L44 30 L34 34 L30 44 L26 34 L16 30 Z" fill="#FFE67D" stroke="#3B312B" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="268" cy="24" r="7" fill="#FFD2DC" stroke="#3B312B" stroke-width="2.2"/>
-          <path d="M254 44 Q260 36 266 44 Q272 36 278 44 Q266 56 266 56 Q254 44 254 44 Z" fill="#FF8FA3" stroke="#3B312B" stroke-width="2.2"/>
-          <ellipse cx="150" cy="120" rx="115" ry="10" fill="#F2EAD3"/>
+          <path class="anim-star" d="M26 26 L30 16 L34 26 L44 30 L34 34 L30 44 L26 34 L16 30 Z" fill="#FFE67D" stroke="#3B312B" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle class="anim-float-slow" cx="268" cy="24" r="7" fill="#FFD2DC" stroke="#3B312B" stroke-width="2.2"/>
+          <path class="anim-float" d="M254 44 Q260 36 266 44 Q272 36 278 44 Q266 56 266 56 Q254 44 254 44 Z" fill="#FF8FA3" stroke="#3B312B" stroke-width="2.2"/>
+          <circle class="anim-float" cx="92" cy="22" r="4.5" fill="#C8F0D4" stroke="#3B312B" stroke-width="2"/>
+          <ellipse cx="150" cy="122" rx="115" ry="10" fill="#F2EAD3"/>
 
-          <!-- 左邊：頭頂橘子的放空水豚 -->
+          <!-- 左邊：頭頂橘子的放空水豚（慵懶晃動） -->
           <g transform="translate(26, 32)">
-            <circle cx="38" cy="12" r="8" fill="#FFA94D" stroke="#3B312B" stroke-width="2.8"/>
-            <path d="M38 4 Q43 0 46 4" fill="none" stroke="#4F9D69" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="19" cy="26" r="6" fill="#C69C72" stroke="#3B312B" stroke-width="2.8"/>
-            <circle cx="56" cy="26" r="6" fill="#C69C72" stroke="#3B312B" stroke-width="2.8"/>
-            <path d="M12 48 C11 26, 24 20, 38 20 C53 20, 64 28, 63 48 C62 72, 54 84, 38 84 C21 84, 13 70, 12 48 Z" fill="#D4AA7D" stroke="#3B312B" stroke-width="3"/>
-            <path d="M23 42 L31 42 M45 42 L53 42" stroke="#3B312B" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="38" cy="52" rx="6" ry="4" fill="#A67B5B" stroke="#3B312B" stroke-width="2.4"/>
-            <path d="M38 56 L38 61 M33 61 Q38 64 43 61" fill="none" stroke="#3B312B" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="anim-capybara">
+              <circle cx="38" cy="12" r="8" fill="#FFA94D" stroke="#3B312B" stroke-width="2.8"/>
+              <path d="M38 4 Q43 0 46 4" fill="none" stroke="#4F9D69" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="19" cy="26" r="6" fill="#C69C72" stroke="#3B312B" stroke-width="2.8"/>
+              <circle cx="56" cy="26" r="6" fill="#C69C72" stroke="#3B312B" stroke-width="2.8"/>
+              <path d="M12 48 C11 26, 24 20, 38 20 C53 20, 64 28, 63 48 C62 72, 54 84, 38 84 C21 84, 13 70, 12 48 Z" fill="#D4AA7D" stroke="#3B312B" stroke-width="3"/>
+              <path d="M23 42 L31 42 M45 42 L53 42" stroke="#3B312B" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="38" cy="52" rx="6" ry="4" fill="#A67B5B" stroke="#3B312B" stroke-width="2.4"/>
+              <path d="M38 56 L38 61 M33 61 Q38 64 43 61" fill="none" stroke="#3B312B" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
           </g>
 
-          <!-- 中間主角：飛耳歪嘴超開心小狗 -->
-          <g transform="translate(106, 16)">
-            <path d="M18 36 C4 18, 12 6, 30 24" fill="#E8B982" stroke="#3B312B" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M70 32 C86 14, 80 4, 60 22" fill="#E8B982" stroke="#3B312B" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M18 44 C14 78, 24 98, 45 98 C68 98, 76 78, 72 42 C68 20, 22 20, 18 44 Z" fill="#FFF3D6" stroke="#3B312B" stroke-width="3.2"/>
-            <circle cx="32" cy="48" r="3.6" fill="#3B312B"/>
-            <circle cx="56" cy="45" r="4.8" fill="#3B312B"/>
-            <circle cx="57.5" cy="43.5" r="1.4" fill="#FFF"/>
-            <ellipse cx="24" cy="58" rx="6" ry="3.5" fill="#FFB5C5"/>
-            <ellipse cx="64" cy="56" rx="6.2" ry="3.5" fill="#FFB5C5"/>
-            <path d="M37 58 Q45 68 55 55" fill="none" stroke="#3B312B" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M43 62 C43 72, 52 72, 50 61" fill="#FF8FA3" stroke="#3B312B" stroke-width="2.6"/>
-            <!-- 捧著一顆小愛心 -->
-            <path d="M38 82 Q44 74 49 82 Q54 74 60 82 Q49 94 49 94 Q38 82 38 82 Z" fill="#FFD2DC" stroke="#3B312B" stroke-width="2.4"/>
+          <!-- 中間主角：飛耳歪嘴超開心小狗（開心彈跳＋耳朵搖擺＋愛心噗通） -->
+          <g transform="translate(106, 18)">
+            <g class="anim-dog">
+              <path class="anim-ear-left" d="M18 36 C4 18, 12 6, 30 24" fill="#E8B982" stroke="#3B312B" stroke-width="3.2" stroke-linecap="round"/>
+              <path class="anim-ear-right" d="M70 32 C86 14, 80 4, 60 22" fill="#E8B982" stroke="#3B312B" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M18 44 C14 78, 24 98, 45 98 C68 98, 76 78, 72 42 C68 20, 22 20, 18 44 Z" fill="#FFF3D6" stroke="#3B312B" stroke-width="3.2"/>
+              <circle cx="32" cy="48" r="3.6" fill="#3B312B"/>
+              <circle cx="56" cy="45" r="4.8" fill="#3B312B"/>
+              <circle cx="57.5" cy="43.5" r="1.4" fill="#FFF"/>
+              <ellipse cx="24" cy="58" rx="6" ry="3.5" fill="#FFB5C5"/>
+              <ellipse cx="64" cy="56" rx="6.2" ry="3.5" fill="#FFB5C5"/>
+              <path d="M37 58 Q45 68 55 55" fill="none" stroke="#3B312B" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M43 62 C43 72, 52 72, 50 61" fill="#FF8FA3" stroke="#3B312B" stroke-width="2.6"/>
+              <path class="anim-heartbeat" d="M38 82 Q44 74 49 82 Q54 74 60 82 Q49 94 49 94 Q38 82 38 82 Z" fill="#FFD2DC" stroke="#3B312B" stroke-width="2.4"/>
+            </g>
           </g>
 
-          <!-- 右邊：頭頂小花軟爛麻糬 -->
+          <!-- 右邊：頭頂小花軟爛麻糬（軟Ｑ壓扁回彈） -->
           <g transform="translate(206, 48)">
-            <path d="M8 54 C6 32, 20 16, 38 16 C56 16, 70 34, 68 54 C66 68, 10 68, 8 54 Z" fill="#FFFFFF" stroke="#3B312B" stroke-width="3"/>
-            <circle cx="38" cy="11" r="4.5" fill="#FFE67D" stroke="#3B312B" stroke-width="2.2"/>
-            <circle cx="31" cy="13" r="3.8" fill="#FFB5C5" stroke="#3B312B" stroke-width="2"/>
-            <circle cx="45" cy="13" r="3.8" fill="#FFB5C5" stroke="#3B312B" stroke-width="2"/>
-            <path d="M23 41 Q28 35 33 41 M43 41 Q48 35 53 41" fill="none" stroke="#3B312B" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="20" cy="48" r="4.8" fill="#FFC2D1"/>
-            <circle cx="56" cy="48" r="4.8" fill="#FFC2D1"/>
-            <path d="M34 47 Q38 52 42 47" fill="none" stroke="#3B312B" stroke-width="2.8" stroke-linecap="round"/>
+            <g class="anim-mochi">
+              <path d="M8 54 C6 32, 20 16, 38 16 C56 16, 70 34, 68 54 C66 68, 10 68, 8 54 Z" fill="#FFFFFF" stroke="#3B312B" stroke-width="3"/>
+              <circle cx="38" cy="11" r="4.5" fill="#FFE67D" stroke="#3B312B" stroke-width="2.2"/>
+              <circle cx="31" cy="13" r="3.8" fill="#FFB5C5" stroke="#3B312B" stroke-width="2"/>
+              <circle cx="45" cy="13" r="3.8" fill="#FFB5C5" stroke="#3B312B" stroke-width="2"/>
+              <path d="M23 41 Q28 35 33 41 M43 41 Q48 35 53 41" fill="none" stroke="#3B312B" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="20" cy="48" r="4.8" fill="#FFC2D1"/>
+              <circle cx="56" cy="48" r="4.8" fill="#FFC2D1"/>
+              <path d="M34 47 Q38 52 42 47" fill="none" stroke="#3B312B" stroke-width="2.8" stroke-linecap="round"/>
+            </g>
           </g>
         </svg>
       </div>
@@ -1572,6 +1723,7 @@
     const coverScreen = document.getElementById('coverScreen');
     const appContainer = document.getElementById('appContainer');
     const openDiaryBtn = document.getElementById('openDiaryBtn');
+    const coverArtFrame = document.getElementById('coverArtFrame');
     const backCoverBtn = document.getElementById('backCoverBtn');
     const coverStreakChip = document.getElementById('coverStreakChip');
     const coverTotalChip = document.getElementById('coverTotalChip');
@@ -1925,6 +2077,11 @@
       coverScreen.classList.add('hidden');
       appContainer.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 點擊封面動態主圖撒出可愛小紙屑
+    coverArtFrame.addEventListener('click', () => {
+      launchConfetti();
     });
 
     backCoverBtn.addEventListener('click', () => {
