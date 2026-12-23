@@ -1,0 +1,23 @@
+{
+  "name": "歪歪扭扭感恩小日記",
+  "short_name": "感恩小日記",
+  "description": "可愛帶點醜萌畫風的每日感恩與生活小樂趣日記本",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDF5",
+  "theme_color": "#FFE67D",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
