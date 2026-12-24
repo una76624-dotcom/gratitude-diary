@@ -595,10 +595,15 @@
       color: var(--ink);
       border: none;
       border-radius: 14px;
-      padding: 8px 16px;
-      font-size: 0.95rem;
+      width: 40px;
+      height: 36px;
+      font-size: 1.35rem;
+      line-height: 1;
       font-weight: 900;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cal-weekdays {
@@ -663,18 +668,12 @@
 
     .cal-hint {
       margin-top: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      font-size: 0.86rem;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--ink-soft);
-    }
-
-    .cal-hint span {
-      white-space: nowrap;
+      letter-spacing: 0.2px;
     }
 
     .history-entry {
@@ -957,18 +956,15 @@
     <section id="calendarView" class="hidden">
       <div class="main-card">
         <div class="cal-header">
-          <button class="cal-arrow" id="calPrevBtn" type="button">◀</button>
+          <button class="cal-arrow" id="calPrevBtn" type="button" aria-label="上個月">‹</button>
           <div class="cal-title" id="calTitle">2026年 12月</div>
-          <button class="cal-arrow" id="calNextBtn" type="button">▶</button>
+          <button class="cal-arrow" id="calNextBtn" type="button" aria-label="下個月">›</button>
         </div>
         <div class="cal-weekdays">
           <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-hint">
-          <span>👆 點日期看紀錄或補寫</span>
-          <span>⭐ 代表完成任務</span>
-        </div>
+        <div class="cal-hint">點日期可補寫 ｜ ⭐ 完成任務</div>
       </div>
 
       <div id="historyList"></div>
