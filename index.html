@@ -416,14 +416,32 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 20px;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
     .card-heading {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--ink);
+      opacity: 0.72;
+      cursor: pointer;
+      padding: 4px 4px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .gratitude-stack {
@@ -793,6 +811,8 @@
     }
 
     @media (max-width: 440px) {
+      .main-card { padding: 24px 18px; }
+      .card-heading { font-size: 1.15rem; }
       .mission-big-text { font-size: 1.32rem; }
       .mission-hero-mascot { width: 78px; height: 78px; }
       .mood-face-btn svg { width: 68px; height: 68px; }
@@ -915,7 +935,7 @@
       <section class="main-card">
         <div class="card-top-row">
           <h2 class="card-heading">💛 今天感謝的 3 件小事</h2>
-          <button class="text-link-btn" id="shufflePromptsBtn" type="button">換隨機題</button>
+          <button class="text-link-btn" id="shufflePromptsBtn" type="button">換題</button>
         </div>
 
         <div class="gratitude-stack">
@@ -938,7 +958,7 @@
           <div class="g-block" id="gBlock3">
             <div class="g-prompt-row">
               <div class="g-num">3</div>
-              <div class="g-prompt-label">自由書寫｜今天任何想感謝的小事</div>
+              <div class="g-prompt-label">自由書寫｜任何想感謝的小事</div>
             </div>
             <textarea class="g-textarea" id="gInput3" rows="2" placeholder="不限題目，想到什麼就寫什麼..."></textarea>
           </div>
