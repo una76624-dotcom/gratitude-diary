@@ -663,10 +663,18 @@
 
     .cal-hint {
       margin-top: 14px;
-      text-align: center;
-      font-size: 0.88rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--ink-soft);
+    }
+
+    .cal-hint span {
+      white-space: nowrap;
     }
 
     .history-entry {
@@ -957,7 +965,10 @@
           <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
         </div>
         <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-hint">點任何一天就能直接看紀錄或補寫｜⭐ 代表完成任務</div>
+        <div class="cal-hint">
+          <span>👆 點日期看紀錄或補寫</span>
+          <span>⭐ 代表完成任務</span>
+        </div>
       </div>
 
       <div id="historyList"></div>
@@ -1434,7 +1445,7 @@
         .sort((a, b) => (a < b ? 1 : -1));
 
       if (keys.length === 0) {
-        historyList.innerHTML = `<div class="empty-msg">${calYear}年${calMonth + 1}月還沒有日記，點上面任何一天就能開始寫 💛</div>`;
+        historyList.innerHTML = `<div class="empty-msg">${calYear}年${calMonth + 1}月還沒有日記<br>點上方任何一天就能開始寫 💛</div>`;
         return;
       }
 
