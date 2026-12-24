@@ -899,7 +899,7 @@
       <section class="main-card">
         <div class="card-top-row">
           <h2 class="card-heading">💛 今天感謝的 3 件小事</h2>
-          <button class="text-link-btn" id="shufflePromptsBtn" type="button">換一組選題</button>
+          <button class="text-link-btn" id="shufflePromptsBtn" type="button">換隨機題</button>
         </div>
 
         <div class="gratitude-stack">
@@ -922,9 +922,9 @@
           <div class="g-block" id="gBlock3">
             <div class="g-prompt-row">
               <div class="g-num">3</div>
-              <div class="g-prompt-label" id="gPrompt3">載入選題...</div>
+              <div class="g-prompt-label">自由書寫｜今天任何想感謝的小事</div>
             </div>
-            <textarea class="g-textarea" id="gInput3" rows="2" placeholder="隨手寫下一句就好..."></textarea>
+            <textarea class="g-textarea" id="gInput3" rows="2" placeholder="不限題目，想到什麼就寫什麼..."></textarea>
           </div>
         </div>
       </section>
@@ -1111,70 +1111,67 @@
     const MISSION_MASCOT_DONE = MOODS[0].svg;
 
     /* =====================================================================
-       2. 感恩 3 件小事「每日引導選題組」（12 組 36 道不重複好寫選題）
+       2. 感恩引導選題庫（36 道溫柔好寫選題，第 1、2 題隨機抽，第 3 題固定自由書寫）
        ===================================================================== */
-    const GRATITUDE_PROMPT_SETS = [
-      [
-        '今天吃到或喝到最療癒的一口是什麼？',
-        '今天有哪個瞬間覺得「還好有這樣」或很順利？',
-        '今天最想拍拍自己肩膀稱讚哪一件小事？'
-      ],
-      [
-        '今天身體哪個瞬間覺得很舒服或放鬆？',
-        '今天看到最順眼、可愛或漂亮的一幕是？',
-        '今天有哪一個人（或陌生人）讓妳覺得挺溫暖的？'
-      ],
-      [
-        '今天哪一樣隨手用到的物品幫了妳大忙？',
-        '今天省下了一點時間、力氣或沒遇上倒楣事的是？',
-        '今天妳對自己做過最溫柔的一個小決定是？'
-      ],
-      [
-        '今天哪一口美食、飲料或香味讓妳心情變好？',
-        '今天收到的一句好話、貼圖或小微笑是？',
-        '今天順利解決或完成的一件日常小事是？'
-      ],
-      [
-        '今天天氣、光線或空氣裡讓妳舒服的地方是？',
-        '今天在生活中意外發現的一個小幸運是？',
-        '謝謝今天依然乖乖撐住、好好生活的自己哪一點？'
-      ],
-      [
-        '今天讓妳嘴角不小心上揚 1 秒的小插曲是？',
-        '今天有哪個空間、角落或棉被讓妳覺得很安心？',
-        '最近覺得「幸好當初有這樣做」的一件小事是？'
-      ],
-      [
-        '今天聽到覺得好聽、療癒或舒服的一個聲音是？',
-        '今天有人默默幫了妳一把（或提供便利服務）的是？',
-        '今天妳展現了耐心、善良或冷靜的瞬間是？'
-      ],
-      [
-        '今天身上穿得最舒服的一件衣服、鞋子或配件是？',
-        '今天學到或突然想通的一個小小靈感是？',
-        '今天讓妳覺得「這樣就夠好了」的一個片刻是？'
-      ],
-      [
-        '今天手機或電腦幫妳省事、帶來快樂的小瞬間是？',
-        '今天想起某個家人、朋友或毛孩覺得很幸福的是？',
-        '今天允許自己偷懶、喘口氣或放鬆的時刻是？'
-      ],
-      [
-        '今天出門或在家裡遇到最順心的一件小事是？',
-        '今天擁有一件平常容易忽略、其實很幸福的日常是？',
-        '明天有一件讓妳有點小小期待的事情是？'
-      ],
-      [
-        '今天哪一個小細節讓妳覺得世界其實挺可愛的？',
-        '今天跟誰的相處或一句對話讓妳覺得自在？',
-        '今天做完之後覺得心裡清爽一點的一件事是？'
-      ],
-      [
-        '今天最值得頒發「今日 MVP 獎」的人事物是？',
-        '今天一個沒什麼大道理、但就是很喜歡的小瞬間是？',
-        '對今天的自己說一句真心感謝的話：'
-      ]
+    const GRATITUDE_PROMPTS = [
+      '今天吃到或喝到最療癒的一口是什麼？',
+      '今天有哪個瞬間覺得「還好有這樣」或很順利？',
+      '今天最想拍拍自己肩膀稱讚哪一件小事？',
+      '今天身體哪個瞬間覺得很舒服或放鬆？',
+      '今天看到最順眼、可愛或漂亮的一幕是？',
+      '今天有哪一個人（或陌生人）讓妳覺得挺溫暖的？',
+      '今天哪一樣隨手用到的物品幫了妳大忙？',
+      '今天省下了一點時間、力氣或沒遇上倒楣事的是？',
+      '今天妳對自己做過最溫柔的一個小決定是？',
+      '今天哪一口美食、飲料或香味讓妳心情變好？',
+      '今天收到的一句好話、貼圖或小微笑是？',
+      '今天順利解決或完成的一件日常小事是？',
+      '今天天氣、光線或空氣裡讓妳舒服的地方是？',
+      '今天在生活中意外發現的一個小幸運是？',
+      '謝謝今天依然乖乖撐住、好好生活的自己哪一點？',
+      '今天讓妳嘴角不小心上揚 1 秒的小插曲是？',
+      '今天有哪個空間、角落或棉被讓妳覺得很安心？',
+      '最近覺得「幸好當初有這樣做」的一件小事是？',
+      '今天聽到覺得好聽、療癒或舒服的一個聲音是？',
+      '今天有人默默幫了妳一把（或提供便利服務）的是？',
+      '今天妳展現了耐心、善良或冷靜的瞬間是？',
+      '今天身上穿得最舒服的一件衣服、鞋子或配件是？',
+      '今天學到或突然想通的一個小小靈感是？',
+      '今天讓妳覺得「這樣就夠好了」的一個片刻是？',
+      '今天手機或電腦幫妳省事、帶來快樂的小瞬間是？',
+      '今天想起某個家人、朋友或毛孩覺得很幸福的是？',
+      '今天允許自己偷懶、喘口氣或放鬆的時刻是？',
+      '今天出門或在家裡遇到最順心的一件小事是？',
+      '今天擁有一件平常容易忽略、其實很幸福的日常是？',
+      '明天有一件讓妳有點小小期待的事情是？',
+      '今天哪一個小細節讓妳覺得世界其實挺可愛的？',
+      '今天跟誰的相處或一句對話讓妳覺得自在？',
+      '今天做完之後覺得心裡清爽一點的一件事是？',
+      '今天最值得頒發「今日 MVP 獎」的人事物是？',
+      '今天一個沒什麼大道理、但就是很喜歡的小瞬間是？',
+      '如果可以對今天的自己說一句謝謝，妳想說什麼？'
     ];
+
+    // 依種子穩定產生 2 個不重複的選題索引
+    function getDefaultTwoPromptIndices(seed) {
+      const len = GRATITUDE_PROMPTS.length;
+      const first = (seed * 7) % len;
+      let second = (seed * 13 + 5) % len;
+      if (second === first) second = (first + 1) % len;
+      return [first, second];
+    }
+
+    // 隨機抽出 2 個彼此不重複的新選題索引
+    function pickRandomTwoPromptIndices(prevPair) {
+      const len = GRATITUDE_PROMPTS.length;
+      let first = Math.floor(Math.random() * len);
+      if (prevPair && first === prevPair[0]) first = (first + 1) % len;
+      let second = Math.floor(Math.random() * len);
+      while (second === first) {
+        second = Math.floor(Math.random() * len);
+      }
+      return [first, second];
+    }
 
     const COVER_QUOTES = [
       '阿歪說：今天也活著，超棒der！',
@@ -1241,20 +1238,20 @@
     let calMonth = nowInit.getMonth();
 
     function getOrCreateEntry(dateKey) {
+      const doy = getDayOfYearIndex(dateKey);
       if (allEntries[dateKey]) {
-        // 相容舊資料補上 promptSetIndex
-        if (typeof allEntries[dateKey].promptSetIndex !== 'number') {
-          allEntries[dateKey].promptSetIndex = getDayOfYearIndex(dateKey) % GRATITUDE_PROMPT_SETS.length;
+        // 相容舊資料補上兩題隨機引導索引
+        if (!Array.isArray(allEntries[dateKey].promptIndices) || allEntries[dateKey].promptIndices.length < 2) {
+          allEntries[dateKey].promptIndices = getDefaultTwoPromptIndices(doy);
         }
         return allEntries[dateKey];
       }
-      const doy = getDayOfYearIndex(dateKey);
       return {
         dateKey,
         moodId: '',
         missionIndex: doy,
         missionDone: false,
-        promptSetIndex: doy % GRATITUDE_PROMPT_SETS.length,
+        promptIndices: getDefaultTwoPromptIndices(doy),
         gratitudes: ['', '', ''],
         updatedAt: null
       };
@@ -1288,8 +1285,7 @@
     const shufflePromptsBtn = document.getElementById('shufflePromptsBtn');
     const gPrompts = [
       document.getElementById('gPrompt1'),
-      document.getElementById('gPrompt2'),
-      document.getElementById('gPrompt3')
+      document.getElementById('gPrompt2')
     ];
     const gInputs = [
       document.getElementById('gInput1'),
@@ -1337,12 +1333,9 @@
     }
 
     function renderGratitudes() {
-      const setIdx = (currentEntry.promptSetIndex || 0) % GRATITUDE_PROMPT_SETS.length;
-      const prompts = GRATITUDE_PROMPT_SETS[setIdx];
-
-      gPrompts.forEach((labelEl, idx) => {
-        labelEl.textContent = prompts[idx];
-      });
+      const pair = currentEntry.promptIndices || getDefaultTwoPromptIndices(getDayOfYearIndex(currentDateKey));
+      gPrompts[0].textContent = GRATITUDE_PROMPTS[pair[0] % GRATITUDE_PROMPTS.length];
+      gPrompts[1].textContent = GRATITUDE_PROMPTS[pair[1] % GRATITUDE_PROMPTS.length];
 
       gInputs.forEach((el, idx) => {
         const val = (currentEntry.gratitudes && currentEntry.gratitudes[idx]) || '';
@@ -1583,7 +1576,7 @@
     });
 
     shufflePromptsBtn.addEventListener('click', () => {
-      currentEntry.promptSetIndex = ((currentEntry.promptSetIndex || 0) + 1) % GRATITUDE_PROMPT_SETS.length;
+      currentEntry.promptIndices = pickRandomTwoPromptIndices(currentEntry.promptIndices);
       persistDraft();
       renderGratitudes();
     });
