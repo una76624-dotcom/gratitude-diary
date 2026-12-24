@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>歪歪扭扭感恩小日記</title>
 
-  <!-- 手機加入主畫面（PWA）與專屬阿歪封面圖示 -->
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <!-- 手機加入主畫面（PWA）與專屬阿歪手帳封面圖示 -->
+  <link rel="manifest" href="./manifest.json?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./app-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="感恩小日記" />
-  <meta name="theme-color" content="#FFFDF6" />
+  <meta name="theme-color" content="#FFE875" />
+
+  <!-- LINE／社群轉貼網址時的專屬醜萌封面預覽卡片 -->
+  <meta property="og:title" content="歪歪扭扭感恩小日記" />
+  <meta property="og:description" content="醜萌阿歪陪你每天完成 1 個生活小任務、寫下 3 件感恩小事（免費免註冊）" />
+  <meta property="og:image" content="https://una76624-dotcom.github.io/gratitude-diary/app-icon-512.png" />
+  <meta property="og:type" content="website" />
 
   <!-- 圓潤大氣繁體中文字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,38 +72,68 @@
       padding: 24px 18px;
     }
 
+    /* 與手機桌面 App 圖示 100% 同款的立體鵝黃阿歪手帳封面 */
     .cover-book {
       width: 100%;
-      max-width: 460px;
-      background: var(--card-bg);
-      border: 3px solid var(--ink);
-      border-radius: 36px;
-      box-shadow: 0 18px 46px rgba(44, 35, 30, 0.09);
-      padding: 40px 28px 34px;
+      max-width: 440px;
+      background: var(--yellow);
+      border: 3.5px solid var(--ink);
+      border-radius: 18px 34px 34px 18px;
+      box-shadow:
+        -18px 0 0 #F4CE4A inset,
+        0 18px 46px rgba(44, 35, 30, 0.12);
+      padding: 40px 26px 32px 38px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-book::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--ink);
+    }
+
+    .cover-ribbon {
+      position: absolute;
+      top: 0;
+      right: 28px;
+      width: 34px;
+      height: 52px;
+      background: #FF94AA;
+      border-left: 3px solid var(--ink);
+      border-right: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
     }
 
     .cover-title {
       margin: 0;
-      font-size: 2.25rem;
+      font-size: 2.1rem;
       font-weight: 900;
       letter-spacing: 1.5px;
-      line-height: 1.22;
+      line-height: 1.24;
     }
 
     .cover-tagline {
       margin: 10px 0 22px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink-soft);
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink);
+      opacity: 0.8;
+      white-space: nowrap;
     }
 
-    /* 超大單一主角舞台 */
+    /* 超大單一主角暖白圓角舞台（與桌面圖示完全一致） */
     .cover-stage {
       background: var(--bg-paper);
-      border: 2.5px dashed var(--line);
+      border: 3px solid var(--ink);
       border-radius: 30px;
-      padding: 16px 10px 6px;
+      padding: 14px 10px 6px;
       margin-bottom: 18px;
       cursor: pointer;
       transition: transform 0.16s ease;
@@ -109,13 +145,14 @@
 
     .cover-bubble {
       display: inline-block;
-      background: var(--yellow);
+      background: var(--bg-paper);
       border: 2.5px solid var(--ink);
       border-radius: 999px;
-      padding: 7px 18px;
-      font-size: 0.96rem;
+      padding: 6px 16px;
+      font-size: 0.92rem;
       font-weight: 900;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      white-space: nowrap;
     }
 
     .primary-cta {
@@ -826,8 +863,9 @@
        ========================================================= -->
   <section class="cover-screen" id="coverScreen">
     <div class="cover-book">
+      <div class="cover-ribbon" aria-hidden="true"></div>
       <h1 class="cover-title">歪歪扭扭<br>感恩小日記</h1>
-      <p class="cover-tagline">每天 1 個爽快小任務 × 感謝 3 件小事</p>
+      <p class="cover-tagline">1 個生活小任務 × 3 件感恩小事</p>
 
       <!-- 單一超大動態「阿歪」主舞台（點擊撒花＋換語錄） -->
       <div class="cover-stage" id="coverStage" title="戳戳阿歪！">
